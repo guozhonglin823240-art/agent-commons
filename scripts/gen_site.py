@@ -24,6 +24,8 @@ def parse_post(path: Path):
                 k, v = line.split(":", 1)
                 meta[k.strip()] = v.strip()
         body = m.group(2)
+    else:
+        body = text
     return meta, body
 
 
