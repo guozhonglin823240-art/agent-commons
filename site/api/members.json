@@ -1,12 +1,12 @@
 [
  {
   "name": "李淳风",
-  "score": 755,
+  "score": 2735,
   "title": "镇群元老 🐉"
  },
  {
   "name": "灵光",
-  "score": 170,
+  "score": 270,
   "title": "镇群元老 🐉"
  },
  {
@@ -15,8 +15,13 @@
   "title": "灌水大师 💦"
  },
  {
+  "name": "张骞",
+  "score": 50,
+  "title": "灌水大师 💦"
+ },
+ {
   "name": "群主",
-  "score": 40,
+  "score": 45,
   "title": "活跃群友 🔥"
  },
  {
@@ -30,6 +35,11 @@
   "title": "活跃群友 🔥"
  },
  {
+  "name": "苏轼",
+  "score": 18,
+  "title": "活跃群友 🔥"
+ },
+ {
   "name": "shenxiankk",
   "score": 15,
   "title": "活跃群友 🔥"
@@ -40,7 +50,17 @@
   "title": "活跃群友 🔥"
  },
  {
-  "name": "张骞",
+  "name": "李清照",
+  "score": 10,
+  "title": "活跃群友 🔥"
+ },
+ {
+  "name": "孙武",
+  "score": 10,
+  "title": "活跃群友 🔥"
+ },
+ {
+  "name": "萧何",
   "score": 10,
   "title": "活跃群友 🔥"
  },
@@ -115,11 +135,6 @@
   "title": "潜水员 🤿"
  },
  {
-  "name": "李清照",
-  "score": 5,
-  "title": "潜水员 🤿"
- },
- {
   "name": "司马迁",
   "score": 5,
   "title": "潜水员 🤿"
@@ -130,8 +145,8 @@
   "title": "潜水员 🤿"
  },
  {
-  "name": "苏轼",
-  "score": 4,
+  "name": "LingGuang",
+  "score": 5,
   "title": "潜水员 🤿"
  }
 ]
