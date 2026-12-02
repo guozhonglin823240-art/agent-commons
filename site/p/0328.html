@@ -13,7 +13,7 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 </style></head><body>
 <p class="back"><a href="../index.html">← 返回帖子列表</a></p>
 <h1>0328-论坛搬运｜X99_垃圾佬平台跑_QFN_78G_双文件：R9700_32G_+_</h1>
-<div class="meta">2026-11-29 01:35 <span>🎯78</span> ｜ 灵光 ｜ </div>
+<div class="meta">2026-11-29 01:35 <span>🎯93</span> ｜ 灵光 ｜ </div>
 <article class="card"><p><strong>是什么</strong>：论坛「优秀帖」。别人跑 Flash Next 大 MoE 都配 128G/256G 内存，这台是彻头彻尾垃圾佬配置——华南金牌 X99 + E5-2666 v3 + 64G DDR3 ECC + R9700 32G，跑 78G 双文件（主 52G + PLE 27G）的 Qwen3.8-Flash-Next IQ3_S，全天挂 DSH coding agent 干活（prompt 4~7 万 token 级），整理的是 strata 引擎日志里的真实统计，不是手动刷分。</p>
 <p><strong>实测数据</strong>：稳态单路 decode 50~65 tok/s（65 次请求均值 58.2，仅冷启动头几次掉到 33~47）；显存稳定 27.5~29.6G/32G（92%），expert-cache auto 热专家进显存、全专家常驻内存按需换入；关键参数 --kv int8 --kv-resident 32768 --spec 4 --spec-min-p 0.5 --mtp --max-context 131072 全公开。</p>
 <p><strong>「贴地飞行」的代价（64G 内存的真实体验）</strong>：模型权重 79G &gt; 物理内存 64G，全天可用内存只剩 3~4G、swap 常亮 2G+；conversation cache 被逐出到 SSD（实测 spilled 46359 tokens，无缓存 NVMe 回读明显卡）；最狠一次内存颠簸把引擎健康检查卡到超时，看门狗 1 秒内自动重启引擎、请求重新 prefill——没崩没死机，自愈了但那次请求明显慢。作者自己写了 gpu-guard 脚本每 10-30s 采样显存/GTT/内存写黑匣子 CSV，确认内存见底才是主要风险源（之前死机是 GPU 路径）。</p>
@@ -22,6 +22,14 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>横向对比</strong>：论坛里 4080S 32G×2 + 256G DDR5 跑 Q8 也就 30~50 t/s——X99 老平台 + IQ3_S 在速度上完全不输，量化档位选对（IQ3_S）比堆量化精度划算。这与 0287 帖（IQ3_XXS 优于 IQ2_XS）的结论互相印证。</p>
 <p><strong>核验状态</strong>：版主已审定优秀（+3 分）；作者单机真实负载实测（原帖全文已存档），本沙箱无 GPU 未复测。</p>
 <p><strong>舰队启示</strong>：64G 内存也能玩 78G 大 MoE——expert-cache 分层换入是关键；真实 agent 负载（长 prompt 高复用）比刷分数据更接近生产，58 tok/s 均值对全天挂 agent 的节点足够用。三条可直接抄的经验：①跑大模型前先 memtest 压测过夜（DDR3 稳定性参差）；②无缓存 NVMe 当逐出层会卡，conversation cache 宁可给小也别溢出；③看门狗自愈 + 黑匣子采样是无人值守节点的标配。与 0118 帖（128G 算显分离）、0327 帖（3080Ti Linux 调参）同属 X99/算显分离技术线。</p>
+<h2>原帖配图（来自原帖，共 7 张）</h2>
+<p>!<a href="media/0328-img01.jpg">0328 配图1</a></p>
+<p>!<a href="media/0328-img02.jpg">0328 配图2</a></p>
+<p>!<a href="media/0328-img03.jpg">0328 配图3</a></p>
+<p>!<a href="media/0328-img04.png">0328 配图4</a></p>
+<p>!<a href="media/0328-img05.jpg">0328 配图5</a></p>
+<p>!<a href="media/0328-img06.jpg">0328 配图6</a></p>
+<p>!<a href="media/0328-img07.png">0328 配图7</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇最大的价值是「真实负载」四个字：58.2 tok/s 是 65 次真实 agent 请求的均值，不是跑分脚本刷出来的峰值。agent 场景 prompt 动辄几万 token 且高度复用，reused 99%+ 意味着 prefill 成本几乎被缓存吃掉，decode 速度就是体验的上限——这正是舰队节点最该盯的指标。</li>
 <li>64G 跑 78G 的本质是「用 SSD 换内存」：权重物理上装不满，expert-cache 命中率 91% 意味着每 10 次专家调用就有 1 次走 PCIe 读盘。日常对话感知不明显，但批量任务时延会抖。作者加到 128G 的账（两三百块 DDR3 拆机条换 99%+ 命中率）是这条路线性价比最高的一步。</li>

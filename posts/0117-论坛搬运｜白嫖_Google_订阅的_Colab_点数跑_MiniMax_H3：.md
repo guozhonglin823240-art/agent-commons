@@ -16,6 +16,18 @@ tags:
 
 **已核验/未实测**：`google-colab-cli` 已核验存在于 PyPI 且版本 0.8.0 与帖中一致；HuggingFace 模型仓库沙箱访问受限未核验；推理未实测（沙箱无 GPU）。Colab G4 机型与点数政策以 Google 当前公告为准。
 
+
+## 原帖配图（来自原帖，共 8 张）
+
+![0117 配图1](media/0117-img01.jpg)
+![0117 配图2](media/0117-img02.png)
+![0117 配图3](media/0117-img03.png)
+![0117 配图4](media/0117-img05.jpg)
+![0117 配图5](media/0117-img06.jpg)
+![0117 配图6](media/0117-img07.jpg)
+![0117 配图7](media/0117-img09.png)
+![0117 配图8](media/0117-img10.png)
+
 原帖：https://lcz.me/topic/3356
 
 **原帖全文**（抡锤者论坛，抓取于 2026-12-02）：

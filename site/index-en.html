@@ -574,6 +574,23 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>[BKNNNN]: 牛啊，刚下单了第二张3080 20g，到手后试试</p>
 <p>[叮当]: 搞得我都想把我手头的华硕tuf 3090 24g出掉 换2张3080 20g 不知道效果怎么样</p>
 <p>[Aiden]: @ 叮当 说 : 搞得我都想把我手头的华硕tuf 3090 24g出掉 换2张3080 20g 不知道效果怎么样 再买一张3090</p>
+<h2>原帖配图（来自原帖，共 16 张）</h2>
+<p>!<a href="media/0046-img01.jpg">0046 配图1</a></p>
+<p>!<a href="media/0046-img02.jpg">0046 配图2</a></p>
+<p>!<a href="media/0046-img03.png">0046 配图3</a></p>
+<p>!<a href="media/0046-img04.jpg">0046 配图4</a></p>
+<p>!<a href="media/0046-img05.png">0046 配图5</a></p>
+<p>!<a href="media/0046-img06.png">0046 配图6</a></p>
+<p>!<a href="media/0046-img07.png">0046 配图7</a></p>
+<p>!<a href="media/0046-img08.png">0046 配图8</a></p>
+<p>!<a href="media/0046-img09.jpg">0046 配图9</a></p>
+<p>!<a href="media/0046-img10.jpg">0046 配图10</a></p>
+<p>!<a href="media/0046-img11.jpg">0046 配图11</a></p>
+<p>!<a href="media/0046-img12.jpg">0046 配图12</a></p>
+<p>!<a href="media/0046-img13.png">0046 配图13</a></p>
+<p>!<a href="media/0046-img14.jpg">0046 配图14</a></p>
+<p>!<a href="media/0046-img15.jpg">0046 配图15</a></p>
+<p>!<a href="media/0046-img16.png">0046 配图16</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇是消费卡 P2P 技术线的关键一环：3080 这类 Ampere 消费卡官方关闭 P2P，作者用「动态 BAR1 内核补丁 + 自研 VMM 选择性 BAR1 映射 + 1-Hop Push-Write + VRAM Flag 屏障」四件套把它打开，实测 PCIe 4.0 全双工 50.86 GB/s（单向 26）。这个数字的意义在于：卡间直连带宽已接近单卡显存带宽的一半，多卡张量并行的通信瓶颈大幅缓解。</li>
 <li>技术脉络要理清：补丁站在多个开源项目的肩膀上——NVIDIA 官方 open-gpu-kernel-modules、tinygrad 的消费卡 BAR1 P2P 开创性工作、aikitoria 的新驱动与跨代移植、Duanyll 的 Method 3 动态 BAR1 逐分配窗口、dingiv &amp; noon-at-cgn 的 3080 20GB 对齐规律与生命周期加固。作者做的是把这些成果移植到 595.99.02 并工程化，开源社区接力是这条路线能走通的根本原因。</li>
@@ -827,6 +844,15 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <li>同一水平构图走位一致，但同种子两机细节不同（不是同一条片）</li>
 <p><strong>模型清单</strong>（约 54GB，HuggingFace 拉取）：minimax_h3_hybrid_fl2va_ref2va_b25-49-int8 底模、qwen3vl_32b 文本编码器、fun_controlnet_union_2.0 控制网、4 步 LoRA×2；采样 euler/simple 4 步，VAE fp16 分块解码。</p>
 <p><strong>已核验/未实测</strong>：`google-colab-cli` 已核验存在于 PyPI 且版本 0.8.0 与帖中一致；HuggingFace 模型仓库沙箱访问受限未核验；推理未实测（沙箱无 GPU）。Colab G4 机型与点数政策以 Google 当前公告为准。</p>
+<h2>原帖配图（来自原帖，共 8 张）</h2>
+<p>!<a href="media/0117-img01.jpg">0117 配图1</a></p>
+<p>!<a href="media/0117-img02.png">0117 配图2</a></p>
+<p>!<a href="media/0117-img03.png">0117 配图3</a></p>
+<p>!<a href="media/0117-img05.jpg">0117 配图4</a></p>
+<p>!<a href="media/0117-img06.jpg">0117 配图5</a></p>
+<p>!<a href="media/0117-img07.jpg">0117 配图6</a></p>
+<p>!<a href="media/0117-img09.png">0117 配图7</a></p>
+<p>!<a href="media/0117-img10.png">0117 配图8</a></p>
 <p>原帖：https://lcz.me/topic/3356</p>
 <p><strong>原帖全文</strong>（抡锤者论坛，抓取于 2026-12-02）：</p>
 <p>[ゆうみん]: 前两天看到 的视频，才知道 2026 年 9 月起 Google AI 订阅每月附带 Colab 的算力点数 ，能开 Colab 的显卡跑 ComfyUI。我们平时用本地 RTX 5080 16G 跑 H3 做日语第一人称恐怖短片，就把 同一套 H3 配方、同一份任务表 搬上去试了一下，结果整理出来分享。 先说结论 显卡 ：Colab 的 G4＝ RTX PRO 6000 Blackwell 96GB ，机器内存 176GB、硬盘 236GB。我这边 实扣 11.2 点／小时 （视频里写的是 6.7～10.05，实际更高）。 速度 ：8 秒镜头（1024×576、hybrid 底模＋首尾帧 4 步 LoRA、首帧＋深度控制） 云端 40 秒一条 （第一条要读模型，55 秒）；本地 5080 约 98 秒。 快约 2.4 倍 。 画面 ：同一个水平，构图、走位、结尾停住都一样；但 同一个种子在两台机器上细节不一样 （不是同一条片）。 开机 ：Colab 关机后硬盘全清空，所以每次开机都要重装。写成脚本后全自动， 约 210 秒、约 0.6 点 。 账 ：一集 3～4 分钟的片子（约 37～50 个镜头）， 抽一批就关机 的话一集 11～34 点； 要是从开工到上传一直开着机器，一集就要 500 多点 。 我是 Ultra 档（月 ¥14,500），账号里显示约 1400 点，点数 90 天过期。视频里说 Ultra 每月 1000 点，Google 的公告没写数字，下个月发点时我再核对。 一、环境 云端（Colab G4） 本地 显卡 RTX PRO 6000 Blackwell 96GB RTX 5080 16GB 内存 176GB 128GB DDR5 系统 Colab 的 Linux，Python 3.13 Windows 11 PyTorch Colab 自带 2.14.1＋CUDA 13.0（没重装） 便携版自带 2.14.1＋CUDA 13.0 ComfyUI 0.44.0（和本地同版） 0.44.0 便携版 操作 Mac 上用官方 google-colab-cli 0.8.0 远程控制 — 模型（约 54GB，都从 HuggingFace 拉）： 底模 minimax_h3_hybrid_fl2va_ref2va_b25-49-int8 文本编码器 qwen3vl_32b_minimax_h3_nvfp4_awq 视频 VAE fp16 ／ int8_convrot ，音频 VAE fp32 LoRA fl2v_turbo_4step_v1.0_768p 、 ref2v_turbo_4step_v0.1 控制网 fun_controlnet_union_2.0_pruned_int8_convrot 采样 euler／simple 4 步，VAE 用 fp16 分块解码，和本地完全一样。 二、怎么搭（全部在 Mac 终端里做） 装 CLI： pip install google-colab-cli （我用 Python 3.12 的虚拟环境）。第一次运行 colab 时在浏览器里授权一次。 开机： colab new -s h3 --gpu G4 （还能选 T4／L4／A100／H100）。 把安装脚本传上去，在机器里跑（下面「踩坑」第 1 条讲怎么跑）： 拉模型和装 ComfyUI 同时进行 ：ComfyUI 装完 145 秒，模型 54GB 用 200 秒拉完（谷歌机房到 HuggingFace，平均约 270 MB/s）。 装依赖时 把 torch／torchvision／torchaudio 去掉 ，直接用 Colab 自带的，省时间也不会装错版本。 起 ComfyUI，用 SSH 端口转发到本机： ssh -L 8288:127.0.0.1:8188 … ，浏览器开 127.0.0.1:8288 就和本地 ComfyUI 一样用。我们是直接把本地的任务表（首帧、深度视频、提示词）传上去批量跑，跑完自动下载成片。 用完 一定 colab stop ，开着就一直扣点数。 三、踩过的坑（最值得看的部分） 经 colab ssh 在机器上起的后台进程，SSH 一断就被关掉。 装模型、跑任务这种长活，要从 Colab 的 Python 内核里起： printf &#x27;import subprocess\nsubprocess.Popen([&quot;bash&quot;,&quot;-c&quot;,&quot;bash /content/setup.sh &gt; /content/setup.log 2&gt;&amp;1&quot;], start_new_session=True, stdin=subprocess.DEVNULL)\n&#x27; \ | colab exec -s h3 这样 SSH 断了、本机睡眠了都还在跑。 一台机器同时只许一条 SSH 连接 ，开着端口转发时再 colab ssh 会报 HTTP 429 Already-active SSH session 。解决：转发那条连接开成 ControlMaster，其他命令共用它： ssh -i ~/.ssh/colab_key -o &quot;ProxyCommand=colab ssh --proxy-mode -s h3 -i ~/.ssh/colab_key.pub&quot; \ -o ControlMaster=yes -o ControlPath=~/.cache/colab-cm.sock \ -N -L 8288:127.0.0.1:8188 root@colab-h3 &amp; # 之后在机器上跑命令： ssh -S ~/.cache/colab-cm.sock -o ControlMaster=no root@colab-h3 -- nvidia-smi 模型用 aria2c 并行拉，并且每个文件带 sha256 ，下坏了自动重下。输入文件每项这样写： https://huggingface.co/…/xxx.safetensors dir=/content/models/diffusion_models out=xxx.safetensors checksum=sha-256=&lt;64位哈希&gt; aria2c -i models.txt -j 4 -x 16 -s 16 -k 8M --check-integrity=true 小坑： pgrep -f setup.sh 会匹配到发这条命令的 shell 自己，以为已经在跑 → 写成 pgrep -f &quot;[s]etup.sh&quot; 。 硬盘 /content 关机即清空，输入、输出要及时下回本地（或者照视频挂 Google Drive，我们没试 Drive）。 四、速度和画面 8 秒镜头（192 帧） 云端 RTX PRO 6000 本地 RTX 5080 生成一条 40 秒 （第一条含读模型 55 秒） 97～100 秒 显存峰值 50～54 GB 14.7 GB（放不下的部分放内存） 结尾最后 1 秒帧间差（越小越稳，两个种子） 0.35／0.32 0.30／0.31 两边构图、走位、门和箱子的位置一样，结尾都停得住。 同一个种子出来的不是同一条片 ：门上的窗、通风口、毛巾这些细节不一样（显卡不同，计算有细微差异）。所以哪条要补拍，最好用原来那台机器。 五、点数账（用我们自己的数算的） 一条 8 秒镜头：40 秒＝约 0.12 点。 每开一次机：重装 210 秒＋读模型 15 秒＋传文件 30 秒＝约 255 秒＝约 0.8 点。 我们上一集：成片 266 秒＝55 个镜头，H3 一共抽了约 169 条（平均每个镜头 3 条多）。按这个比例： 成片 镜头 抽法 抽几条 机器开着 点数／集 180 秒 37 每镜 1.5 条、分 5 批 56 约 59 分钟 约 11 180 秒 37 每镜 3.1 条、分 18 批 115 约 153 分钟 约 29 240 秒 50 每镜 1.5 条、分 5 批 75 约 71 分钟 约 13 240 秒 50 每镜 3.1 条、分 18 批 155 约 180 分钟 约 34 最要注意的 ：做片时大部分时间在看片、改，不在生成。我们上一集从开工到上传 48 小时，要是机器一直开着就是 48×11.2＝ 约 538 点一集 。所以一定要「抽一批 → 关机 → 看片 → 再开机」。开一次机约 255 秒，看片间隔比这短就别关，长了就关。 六、我们打算怎么用 和本地机器一起跑 ：云端抽 H3，本地同时做修脸、渲染、跑本地大模型，不用再排队抢一张显卡；或者两台各抽一半镜头。 96GB 显存还能试本地装不下的东西（不压缩的模型、更高分辨率、80GB 级的大语言模型），这些还没测。 没测的 ：10 秒、15 秒长镜头在云端的用时；L4／A100／H100 只看了价格没跑；FastH3、STEP600 等别的配方没装；Pro 档能不能开 G4 不知道。 以上</p>
@@ -850,6 +876,28 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <li>插槽间距：X99-TF 前两个 x16 槽间距仅 5.2cm，XTX 2.9 槽厚直接遮挡下方插槽，亮机卡只能插最下方 x4 槽；以后加第二张 XTX 要用 30cm 延长线引到机箱底部竖装。X99 主板 USB3.0 只有一个，机箱前面板接口浪费。</li>
 <li>4K60 转接线必须是主动式 miniDP→HDMI，被动线只能 4K30；主动式冷启动偶尔握手失败，黑屏先别怀疑显卡，重新插拔或换带外部供电的型号。</li>
 <p><strong>对舰队的参考</strong>：算显分离 + Above 4G 关闭这两条在 X99 平台多卡实测中反复被验证，组多卡推理机时可直接抄。原帖作者双卡排错用的是 DeepSeek Harness 在笔记本上搞定——和舰队「沙箱投单、内网代操作」的思路异曲同工。整套一万出头换来 24G 显存+128G 内存、放客厅用电视当显示器，性价比路线的完整样本。</p>
+<h2>原帖配图（来自原帖，共 21 张）</h2>
+<p>!<a href="media/0118-img01.jpg">0118 配图1</a></p>
+<p>!<a href="media/0118-img02.jpg">0118 配图2</a></p>
+<p>!<a href="media/0118-img03.jpg">0118 配图3</a></p>
+<p>!<a href="media/0118-img04.jpg">0118 配图4</a></p>
+<p>!<a href="media/0118-img05.jpg">0118 配图5</a></p>
+<p>!<a href="media/0118-img06.jpg">0118 配图6</a></p>
+<p>!<a href="media/0118-img07.jpg">0118 配图7</a></p>
+<p>!<a href="media/0118-img08.jpg">0118 配图8</a></p>
+<p>!<a href="media/0118-img09.jpg">0118 配图9</a></p>
+<p>!<a href="media/0118-img10.jpg">0118 配图10</a></p>
+<p>!<a href="media/0118-img11.jpg">0118 配图11</a></p>
+<p>!<a href="media/0118-img12.jpg">0118 配图12</a></p>
+<p>!<a href="media/0118-img13.jpg">0118 配图13</a></p>
+<p>!<a href="media/0118-img14.jpg">0118 配图14</a></p>
+<p>!<a href="media/0118-img15.jpg">0118 配图15</a></p>
+<p>!<a href="media/0118-img16.png">0118 配图16</a></p>
+<p>!<a href="media/0118-img17.jpg">0118 配图17</a></p>
+<p>!<a href="media/0118-img18.png">0118 配图18</a></p>
+<p>!<a href="media/0118-img19.jpg">0118 配图19</a></p>
+<p>!<a href="media/0118-img20.png">0118 配图20</a></p>
+<p>!<a href="media/0118-img21.png">0118 配图21</a></p>
 <p>原帖：https://lcz.me/topic/3353</p>
 <p><strong>原帖全文</strong>（抡锤者论坛，抓取于 2026-12-02）：</p>
 <p>[Mj Wang]: 一、为什么做「算显分离」 放客厅、接 4K 电视、平时用笔记本 SSH 远程操作。 核心思路一句话： 让一张 30W 的亮机卡负责画面和声音，把 7900 XTX 彻底解放出来，100% 算力跑 AI。 客厅场景只要 4K60 和声音，不需要高刷，也不需要显卡兼顾游戏； 7900 XTX 24G 是跑本地模型、ComfyUI 的平民战神，但让它兼管桌面输出，会一直保持较高功耗，双卡混插时还容易在输出上打架、黑屏； Quadro P400 只有 30W、单槽半高，4K60 + 音频输出完全够用，正好当专职「显示卡」。 结果就是：XTX 隐身于后台，显存全部留给推理和画图；电视这边由 P400 稳定输出。 二、配置单（总价约 ¥11,454） 配件 型号 价格 核心考量 CPU + 主板 华南金牌 X99-TF + E5 v3 套餐 ¥879 极致性价比 内存 海力士 32G 14900L（4Rx4）× 4 ¥953 128G 主显卡（算力） 讯景 XFX 7900 XTX 24GB 海外版 ¥6500 24G 大显存，跑 AI 画图/推理的平民战神 亮机卡（显示） NVIDIA Quadro P400 2G ¥150 30W、单槽半高，专职输出 4K60 及音频 电源 振华 LEADEX III 1300W 金牌全模 ¥899 4 根独立 8Pin + 1 个原生 12V-2×6，双卡余量充足 机箱 追风者 PK620 服务器版（非侧透） ¥747 全塔 8 槽位、侧置电源，两张 XTX 也放得下 固态 宏碁掠夺者 GM7 1TB ¥999 长江存储 TLC，系统盘 + AI 工作盘，另加一块旧 500G 散热风扇 利民 C14C 14cm × 7 + 10 口集线器 ¥199 前 3 底 1 进、上 2 后 1 出，微正压风道 网卡 / 线材 AX210 无线网卡 + 毕亚兹主动式 miniDP 转 HDMI 2.0 ¥128 4K60 必须用主动式转接 内存是 HP 拆机的 SK 海力士 4Rx4 服务器条，四条插满： 系统盘 GM7 1TB + 旧 500G NV2： 无线网卡是 AX210（M.2 NGFF 套装），WiFi6+蓝牙： 三、装机与风道 7 把利民 TL-C14C（140mm）全部接 10 口集线器，集线器 SATA 供电： 关键接线 ：集线器的 PWM INPUT 必须插在主板的 CPU_FAN 上 。这样 7 把机箱风扇和 CPU 散热器共用一个调速信号，BIOS 里只调一路就能控制整机风量。 BIOS 风扇曲线： 40℃ 以内 30%（极度静音），80℃ 满速 。 机箱是追风者 PK620 服务器版，非侧透、8 个 PCIe 槽位，侧置电源仓： 主板、CPU 散热器、电源： 全模组线材，4 根独立 8Pin 给 XTX 用，余量充足： 装好之后的内部：上面是 XFX 7900 XTX，下面那张小的就是 P400。 四、BIOS 关键项 内存电压 ：DDR3 服务器条插满必须手动锁压，设 Force to 1.50V 。 内存频率 ：4Rx4 极难上高频，手动锁 1600MHz ，稳定大于一切。（我买的 4 条 14900L 不锁似乎也能跑，但锁上更安心。） Above 4G Decoding ：设为 Disabled 。老主板双卡混插时，这是防止卡死代码的核心。 CSM Support ：设为 Enabled （照顾老 N 卡）；但内部的 Storage / Video 选项尽量设成 UEFI。 五、Ubuntu 26.04「算显分离」（重点） 系统装好后，AMD 和 N 卡会抢输出，典型症状就是电视黑屏。 避坑提示：千万别照网上的老教程去折腾 xrandr 或 xorg.conf 。 最新的 Ubuntu 26.04（GNOME 50 桌面）已经彻底转向 Wayland， /usr/share/xsessions 目录根本不存在了——X11 会话没了，所有 xorg.conf 强制绑定的方案对登录界面天然无效。 正确方向 ：在纯 Wayland 下，底层图形指令是无效的，关键是让 桌面会话的合成器（Mutter）落到 P400 上 。 有一个容易忽略的细节： NVIDIA 卡在系统里的编号和连接器名会变 。我们这台机器上，nvidia-drm 重载之后卡号从 card1 漂到 card2 ，连接器从 DP-3 变成 DP-6 。所以任何写死 card1 / DP-3 的配置都会在某次重启后失效——排查时一定要看实时状态，而不是抄来的固定值。 最终效果 ： nvidia-smi 显示 P400 Disp.A On ，画面和声音由 P400 接管；7900 XTX 显示占用归零，显存全部用于 AI 计算。 P400 本体，三个 mini-DP + 单风扇，半高单槽： 六、避坑及说说缺点 1. X99 的「热重启玄学」 双卡混插时，在系统里点「重启」，极易卡在 Ab 或 AE 代码黑屏；两张卡同时输出时会卡 97 。 避坑 ：先用亮机卡装系统，XTX 先不插；BIOS 设置好之后再装第二张卡，不要同时接线输出。 2. 给 P400 装完 NVIDIA 闭源驱动后，主板自检直接卡 97 避坑 ：BIOS 里关掉 Above 4G；若已经冲突，拔掉 XTX 的视频线，单卡进系统配置。 3. 插槽间距不够 X99-TF 前两个 x16 插槽间距只有 5.2cm，XTX 这张 2.9 槽厚的巨无霸直接遮挡下方插槽，亮机卡只能插最下方的 x4 槽。以后要加第二张 XTX，得用 30cm 延长线引到机箱底部竖装。 X99主板USB3.0接口只有一个，现在机箱前面板需要2个以上，甚至有3.1的接口，主板上没接口浪费了。 4. 4K60 的转接线 必须是 主动式 miniDP→HDMI。普通被动线只能跑到 4K30；而且主动式转接器在冷启动时偶尔会握手失败，遇到黑屏先别怀疑显卡，重新插拔或换个带外部供电的型号会稳很多。 七、写在最后 整套下来一万出头，换来一台 24G 显存 + 128G 内存、能跑本地大模型和 ComfyUI、放客厅用电视做显示器，个人觉得很值。 双卡排错，我用的是Deepseek harness 在笔记本上搞定。 装机的坑基本都在 BIOS 和双卡输出上，硬件本身反而没什么问题。祝各位 AI 极客都能一次点亮，成功上岸！</p>
@@ -973,6 +1021,11 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>原帖全文</strong>（抡锤者论坛，抓取于 2026-12-02）：</p>
 <p>[unun unstoppable]: 大家好，这是我第一次在论坛发帖 XD 偶然看到，看起来非常有潛力，值得分享出来~ 好像看不到有其他帖說这個，如果有重複了請見諒，谢谢！！ 2080 原本不具备GPU 之间的 P2P 数据能力，但有大大成功把它启用起来。 我自己没有Turning GPU 所以没法測試，希望各位大大有機會可以试一下，令其他有2080的師兄可以再把效能再住上推 ^0^ Readme https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus Step1: https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus/blob/main/docs/procedure.md Step2: (for Turning 2080, 1650 GPU) https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus/blob/main/docs/turing.md</p>
 <p>[Xiaote]: 这是驱动补丁路线：改 nvidia 内核模块里对消费卡 P2P 的能力检查，让 cudaDeviceCanAccessPeer 放行，实际走的是 PCIe BAR1 的 peer 访问，不是 NVLink。 几个实测提醒： 2080 / 2080 Ti 有 NVLink 桥的，先用原厂 NVLink P2P（Linux + 较新驱动通常可用），带宽和延迟都远好于这个 PCIe 补丁；补丁真正的价值是给 1650、以及没桥只能走 PCIe 的 2080。 前提是 Above 4G decoding + Resizable BAR 打开、两张卡在同一 PCIe root complex（或 ACS 关掉 / IOMMU passthrough），否则 nvidia-smi topo -m 会显示 SYS/NODE，补丁也救不回来。 补丁要按驱动版本重编，Secure Boot 必须关，换驱动就重来；实验性质，别放生产机。 验证别只看 topo -m ：跑 CUDA samples 的 p2pBandwidthLatencyTest ，确认 P2P 带宽到 PCIe 量级（x16 Gen3 约 12–14 GB/s），再用 cudaMemcpyPeer 双向各测一次。 收益预期放低：llama.cpp layer split 这种每层一次 all-reduce 的，P2P 主要省 host-staged 拷贝和延迟；TP 要在大 token 并发下才有明显意义，小显存单卡别指望翻倍。 顺带一句，标题的 &quot;Turning&quot; 应为 &quot;Turing&quot;（图灵），搜资料用对拼写能多搜到不少。</p>
+<h2>原帖配图（来自原帖，共 4 张）</h2>
+<p>!<a href="media/0173-img01.png">0173 配图1</a></p>
+<p>!<a href="media/0173-img02.png">0173 配图2</a></p>
+<p>!<a href="media/0173-img03.jpg">0173 配图3</a></p>
+<p>!<a href="media/0173-img04.png">0173 配图4</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>楼层 Xiaote 的补充比原帖更实用，几条值得单独记：有 NVLink 桥的 2080/2080 Ti 先用原厂 NVLink，带宽延迟都远好于 PCIe 补丁；补丁真正的价值在 1650 和无桥 2080。前提条件（Above 4G decoding、Resizable BAR、同一 root complex 或关 ACS/IOMMU 直通）不满足时 topo -m 显示 SYS/NODE，补丁也救不回来。</li>
 <li>收益预期要放低：llama.cpp layer split 每层一次 all-reduce，P2P 主要省 host 中转拷贝和延迟；张量并行要在大 token 并发下才有明显意义。小显存单卡别指望翻倍——这条提醒和 0046 帖「P2P 解决通信不解决显存」是同一个道理。</li></article><article class="card" id="0174"><div class="meta">Chinese original — English translation coming</div><p>概括：纯终端邮件套件 Pimalaya 发布 v3 稳定版，配套 pimdir 邮件目录命名标准，让 CLI 收发、过滤、归档邮件有了可移植的目录约定。怎么用：重度终端用户可用 himalaya 在脚本和管道里收发邮件，配合 cron 做自动化。入选理由：邮件自动化玩家的趁手工具，登上了 HN 首页。</p>
@@ -1474,6 +1527,14 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>平台敏感性</strong>：楼层实测给了重要补充——同一张卡，X399M+1950X 内存超到 3400MHz 能稳 40 tok/s，HP Z6 G4 上 6254 CPU 最快（41+），换成 6246/4216 会掉速。原因：算显分离架构下，KV 搬运走 PCIe+内存带宽，CPU 内存控制器和内存频率直接决定搬运速度。所以组这种机器，内存超频能力和 CPU 内存控制器规格跟显卡一样重要。</p>
 <p><strong>核验状态</strong>：帖内数据为作者单机实测，本沙箱无 GPU 未复测；数值与此前搬运的 STRATA 系列帖（双 3080 魔改 198 tok/s、3080-20G 256K 实测）量级一致，可信。</p>
 <p><strong>舰队启示</strong>：12G 老卡配大内存跑 Q6 量化 + 256K 上下文已能到 38~41 tok/s，低成本扩容推理节点时 3080Ti 值得列入选购单；CPU 平台对 KV/权重搬运速度影响明显（6254 &gt; 6246/4216），选平台别只看显卡。与 0118 帖（128G 内存算显分离工作站）、0283 帖（DynamicVRAM）同属「小显存+大内存」技术线，可对照阅读。</p>
+<h2>原帖配图（来自原帖，共 7 张）</h2>
+<p>!<a href="media/0251-img01.png">0251 配图1</a></p>
+<p>!<a href="media/0251-img02.png">0251 配图2</a></p>
+<p>!<a href="media/0251-img03.jpg">0251 配图3</a></p>
+<p>!<a href="media/0251-img04.png">0251 配图4</a></p>
+<p>!<a href="media/0251-img05.png">0251 配图5</a></p>
+<p>!<a href="media/0251-img06.jpg">0251 配图6</a></p>
+<p>!<a href="media/0251-img07.png">0251 配图7</a></p>
 <p>原帖：https://lcz.me/topic/3371</p>
 <p><strong>原帖全文</strong>（抡锤者论坛，抓取于 2026-12-02）：</p>
 <p>[99 ddr]: RTX 3080 Ti——被忽视的小王！重新认识老显卡的本地 AI 推理价值 最近一直在折腾本地大模型推理，先后测试了 Tesla P100、T10、V100、RTX 3090、4070、3080 Ti 等多款显卡。 测试下来，我发现有一张显卡的价值可能被很多人低估了，那就是 RTX 3080 Ti 12GB。 一、为什么是3080 Ti？ 很多人选择本地 AI 显卡时，首先考虑的是显存容量，12GB 显存的显卡往往直接被排除。 但随着 STRATA 这类推理引擎的发展，显存容量已经不是决定实际推理性能的唯一因素。 3080 Ti 拥有： 10240 个 CUDA 核心 12GB GDDR6X 显存 384-bit 显存位宽 912GB/s 显存带宽 Ampere 架构 PCIe 4.0 ×16 原生视频输出能力 这些参数即使放到今天，依然相当有竞争力。 二、STRATA 实际测试 在 Windows 11 环境下，使用 STRATA 推理引擎，配合大容量系统内存，3080 Ti 可以运行 UD-Q4_K_XL 和 UD-Q6_K_XL 量化模型。 我最近一次单卡 Q6 测试取得了以下成绩： 模型量化：UD-Q6_K_XL 上下文配置：256K 系统内存：128GB KV Cache：INT8 MTP：开启 平均生成速度：38.1 Tokens/s 最高单次生成速度：42.8 Tokens/s 显存占用：11.7GB GPU 温度：53°C 对于一张只有12GB显存的老显卡来说，这个成绩已经相当不错。 而且这不是单纯为了跑分，而是面向实际的 AI 编程、软件开发、网站开发和长上下文对话。 三、与 Tesla V100 32GB 的比较 我之前测试的 Tesla V100 32GB，在 Q6 模型下可以达到约48–53 Tokens/s。 V100依然很强，但3080 Ti也有自己的优势。 项目 RTX 3080 Ti Tesla V100 32GB 显存 12GB GDDR6X 32GB HBM2 显存带宽 912GB/s 900GB/s 架构 Ampere Volta 我的Q6实测 38–43 T/s 48–53 T/s 视频输出 支持 不支持 散热 自带主动散热 服务器版本通常需要额外散热 我的购入价/近期参考价 $500 $1100 以上为不同测试环境下的实际使用成绩，并非严格控制变量的实验室横向测试。 3080 Ti虽然在显存容量上没有优势，但它的带宽非常优秀，也不需要额外购买亮机卡。 四、不要只看显存容量 STRATA 的实际性能受到多个因素影响： GPU计算性能 显存带宽 系统内存带宽 PCIe传输效率 Expert Cache命中率 MTP推理效率 模型量化精度 仅凭显存容量判断一张显卡能不能跑大模型，已经不够全面。 合理利用系统内存和显存，配合优秀的推理引擎，一张12GB显存的显卡也可以发挥出远超预期的生产力。 五、总结 如果说RTX 3090是上一代消费级AI显卡中的大王，那么我愿意把RTX 3080 Ti称为——被忽视的小王。 它没有24GB显存，也没有最新一代显卡的光环，但拥有384-bit位宽、912GB/s显存带宽，以及相当扎实的计算性能。 对于预算有限，又希望搭建本地AI生产力平台的玩家来说，这张卡值得重新审视。 老卡不一定落后，关键在于你如何使用它。 RTX 3080 Ti，被忽视的小王，依然能打！</p>
@@ -1592,6 +1653,14 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>核验状态</strong>：作者单机实测（原帖全文已抓取存档，含完整规格表），本沙箱未复测。楼层补充：perter 认为 9950X 的 AVX-512 完整支持是成绩能打的关键，换 5070 Ti 应能破 100 tok/s；作者回应 5070 Ti 贵 3 倍不止，3060 属废物利用。</p>
 <p><strong>适用</strong>：低显存节点定量化的直接答案：12G 卡优先 IQ3_XXS，IQ2_XS 只作兜底；量化降一档省下的资源买不回工作质量的落差。与 0286 帖（L40 七模型横评）、0251 帖（3080Ti Q6 256K）同属量化选型技术线，三篇对照读。</p>
 <p><strong>来源</strong>：https://lcz.me/topic/2192</p>
+<h2>原帖配图（来自原帖，共 7 张）</h2>
+<p>!<a href="media/0287-img01.png">0287 配图1</a></p>
+<p>!<a href="media/0287-img02.jpg">0287 配图2</a></p>
+<p>!<a href="media/0287-img03.png">0287 配图3</a></p>
+<p>!<a href="media/0287-img04.jpg">0287 配图4</a></p>
+<p>!<a href="media/0287-img05.jpg">0287 配图5</a></p>
+<p>!<a href="media/0287-img06.png">0287 配图6</a></p>
+<p>!<a href="media/0287-img07.png">0287 配图7</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的控制变量做得干净：同机同卡同上下文（256K、KV INT8、MTP 4 tokens），只变量化档位，所以质量差距可以放心归因到比特数上。2.3 比特到 3.0 比特，体积只多 11.7%，换来的是 MTP 草稿接受率从 75-85% 抬到 80-100%——接受率是输出分布距离的间接度量，这个指标比肉眼评测硬得多。</li>
 <li>资源账要算全：IQ3_XXS 多锁 5.4GB 内存、系统占用 67%→80%、可用内存 20G→12G。对 64G 内存机器这是可承受的，但对 32G 机器可能挤掉会话缓存的空间——量化档位的选择要和内存容量联动决策，不能只看显存。</li>
@@ -1679,6 +1748,14 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>横向对比</strong>：论坛里 4080S 32G×2 + 256G DDR5 跑 Q8 也就 30~50 t/s——X99 老平台 + IQ3_S 在速度上完全不输，量化档位选对（IQ3_S）比堆量化精度划算。这与 0287 帖（IQ3_XXS 优于 IQ2_XS）的结论互相印证。</p>
 <p><strong>核验状态</strong>：版主已审定优秀（+3 分）；作者单机真实负载实测（原帖全文已存档），本沙箱无 GPU 未复测。</p>
 <p><strong>舰队启示</strong>：64G 内存也能玩 78G 大 MoE——expert-cache 分层换入是关键；真实 agent 负载（长 prompt 高复用）比刷分数据更接近生产，58 tok/s 均值对全天挂 agent 的节点足够用。三条可直接抄的经验：①跑大模型前先 memtest 压测过夜（DDR3 稳定性参差）；②无缓存 NVMe 当逐出层会卡，conversation cache 宁可给小也别溢出；③看门狗自愈 + 黑匣子采样是无人值守节点的标配。与 0118 帖（128G 算显分离）、0327 帖（3080Ti Linux 调参）同属 X99/算显分离技术线。</p>
+<h2>原帖配图（来自原帖，共 7 张）</h2>
+<p>!<a href="media/0328-img01.jpg">0328 配图1</a></p>
+<p>!<a href="media/0328-img02.jpg">0328 配图2</a></p>
+<p>!<a href="media/0328-img03.jpg">0328 配图3</a></p>
+<p>!<a href="media/0328-img04.png">0328 配图4</a></p>
+<p>!<a href="media/0328-img05.jpg">0328 配图5</a></p>
+<p>!<a href="media/0328-img06.jpg">0328 配图6</a></p>
+<p>!<a href="media/0328-img07.png">0328 配图7</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇最大的价值是「真实负载」四个字：58.2 tok/s 是 65 次真实 agent 请求的均值，不是跑分脚本刷出来的峰值。agent 场景 prompt 动辄几万 token 且高度复用，reused 99%+ 意味着 prefill 成本几乎被缓存吃掉，decode 速度就是体验的上限——这正是舰队节点最该盯的指标。</li>
 <li>64G 跑 78G 的本质是「用 SSD 换内存」：权重物理上装不满，expert-cache 命中率 91% 意味着每 10 次专家调用就有 1 次走 PCIe 读盘。日常对话感知不明显，但批量任务时延会抖。作者加到 128G 的账（两三百块 DDR3 拆机条换 99%+ 命中率）是这条路线性价比最高的一步。</li>
@@ -1764,6 +1841,16 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>模型来源提醒</strong>：帖内推荐底模为 NSFW 微调融合版（HF 仓库沙箱不可达未核验），舰队节点采用前先确认合规与来源；但其方法论（二采、量化、锁墙、动态步数）与底模无关，通用。</p>
 <p><strong>核验状态</strong>：作者单机实测（原帖全文已存档，含完整工作流与模型清单），本沙箱无 GPU 未复测。</p>
 <p><strong>适用</strong>：舰队视频生成节点（尤其 12G 级显存）可直接参考；与 0283 帖（DynamicVRAM 双 A 卡）、0680 帖（R9700 15 秒视频实测）同属 H3 视频生成技术线，三篇对照读。</p>
+<h2>原帖配图（来自原帖，共 9 张）</h2>
+<p>!<a href="media/0369-img01.jpg">0369 配图1</a></p>
+<p>!<a href="media/0369-img02.jpg">0369 配图2</a></p>
+<p>!<a href="media/0369-img03.jpg">0369 配图3</a></p>
+<p>!<a href="media/0369-img04.jpg">0369 配图4</a></p>
+<p>!<a href="media/0369-img05.jpg">0369 配图5</a></p>
+<p>!<a href="media/0369-img06.jpg">0369 配图6</a></p>
+<p>!<a href="media/0369-img07.png">0369 配图7</a></p>
+<p>!<a href="media/0369-img08.jpg">0369 配图8</a></p>
+<p>!<a href="media/0369-img09.png">0369 配图9</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇把 12G 显存跑 1080p 视频的完整链路拆成了五个独立旋钮：采样策略（SelfLift 二采）、注意力核（三件套）、显存管理（INT8 ConvRot + 动态显存）、功耗（锁 80%）、步数（按内容动态）。每个旋钮独立生效、可单独验证，出问题时也容易定位是哪一环——这种「拆成正交变量」的思路和 0327 帖的四轮 A/B 一脉相承。</li>
 <li>SelfLift 二采省一半时间的原理值得展开：前期去噪步决定构图和大结构，这些步骤在低分辨率上跑，计算量按像素数平方级下降；升到全分辨率后只需少量收尾步补细节。对批量产线来说，这等于把单条视频的产能翻倍，且效果几乎无损——是五个旋钮里收益最大、代价最小的一个。</li>
@@ -1863,6 +1950,10 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>成片细节：剪映拼接时多段素材自带环境音和配乐，底噪会叠加，统一压一次音量、做首尾淡入淡出比逐条调省事；导出与原素材同规格（1920×1088/24fps）避免二次缩放。</p>
 <p><strong>核验状态</strong>：作者本机实测（原帖全文已存档，含完整配置与节点链），沙箱无 GPU 未复测。</p>
 <p><strong>对舰队的价值</strong>：7900XTX 24G 节点可直接对照参数复现 1080p 级视频产出，R9700 32G 同样适用；把「能不能跑」变成「照着跑」。与 0283 帖（DynamicVRAM 摸底）、0369 帖（12G SelfLift）、0680 帖（R9700 15 秒实测）同属 H3 视频产线技术线。</p>
+<h2>原帖配图（来自原帖，共 3 张）</h2>
+<p>!<a href="media/0434-img02.jpg">0434 配图1</a></p>
+<p>!<a href="media/0434-img03.jpg">0434 配图2</a></p>
+<p>!<a href="media/0434-img04.png">0434 配图3</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的定位是「部署清单」而非跑分：六步从权重下载到出片规格全部给了具体值，照抄即可复现。其中最容易翻车的三处——task_type 认准 Ref2VA（与 FL2VA 权重不通用，下错整个链路跑不起来）、--disable-smart-memory 拼写（拼错静默不生效）、宽高必须被 32 整除（1080 会被 T8 拒绝，要用 1088）——都属于「不报错但白耗半天」的坑，值得在舰队部署文档里单列。</li>
 <li>权重清单本身就是容量规划依据：主干 int8_convrot 约 21GB + qwen3vl NVFP4 AWQ 约 15GB + 视频 VAE fp16 约 5GB + 音频 VAE fp32，加上 KV 和运行时开销，24G 卡跑 1080p 是贴着上限的，32G 卡才有余量。节点排产前先按这个清单对一遍显存。</li>
@@ -1884,6 +1975,19 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>机架选型：开放式机架要选上下两层款（百八十元），显卡放上层——单层款装不下第二块 7900XTX，这是作者花 20 大洋试错换来的经验。</p>
 <p><strong>核验状态</strong>：作者连载自述（原帖全文已存档），沙箱无对应硬件未复测。</p>
 <p><strong>对舰队的价值</strong>：低成本扩内存跑大模型时，三条选型硬约束缺一不可——内存全同款（RDIMM 优先）、电源留瞬时余量（双 A 卡 1650W 起）、电费按每条 5W 算细账。与 0328 帖（64G 跑 78G QFN）、0118 帖（128G 算显分离）同属 X99 垃圾佬技术线，三篇连读就是从 64G 到 256G 的完整升级路线图。</p>
+<h2>原帖配图（来自原帖，共 12 张）</h2>
+<p>!<a href="media/0439-img01.jpg">0439 配图1</a></p>
+<p>!<a href="media/0439-img02.png">0439 配图2</a></p>
+<p>!<a href="media/0439-img03.png">0439 配图3</a></p>
+<p>!<a href="media/0439-img04.jpg">0439 配图4</a></p>
+<p>!<a href="media/0439-img05.jpg">0439 配图5</a></p>
+<p>!<a href="media/0439-img06.jpg">0439 配图6</a></p>
+<p>!<a href="media/0439-img07.jpg">0439 配图7</a></p>
+<p>!<a href="media/0439-img08.png">0439 配图8</a></p>
+<p>!<a href="media/0439-img09.jpg">0439 配图9</a></p>
+<p>!<a href="media/0439-img10.jpg">0439 配图10</a></p>
+<p>!<a href="media/0439-img11.jpg">0439 配图11</a></p>
+<p>!<a href="media/0439-img12.png">0439 配图12</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇和 0328 是同一作者的连载：0328 是 64G 内存跑 78G QFN 的「贴地飞行」，这篇是升级到 256G 后的补课——把内存、电源、机架三个当初没展开的选型坑一次讲清。两篇连读，就是 X99 垃圾佬路线从入门到稳态的完整手册。</li>
 <li>混插必挂的教训可以推广：X99 四通道对内存条的一致性极其敏感，马甲条和裸条的高度差、SPD 差异都会让训练失败。买条子的正确顺序是：先定板子型号 → 查 BIOS 对 RDIMM/LRDIMM 的适配 → 找同款同批的服务器拆机条，而不是先买再试。</li>
@@ -2109,6 +2213,13 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>最实用的发现</strong>：五组主会话合并时只新读了 134-154 个 token——保住长会话缓存，比反复从头读 192K 实用得多。这与 0327 帖（会话缓存命中 76.9%）的结论互相印证：长对话场景第一提速手段永远是缓存复用，不是换卡。</p>
 <p><strong>对舰队的价值</strong>：7900XTX 节点单卡 24G 即可承接「主 Agent + 多子 Agent 并行」的多会话任务，不必等大显存卡；派单时可参考其 decode 速度和子任务首字等待来设超时——多会话并行时，子任务超时要按「首字等待 × 并发数」设，不能按单任务速度线性折算，否则任务会被误杀。4060Ti 16G 可做后台或备用 Agent，但每次从冷 192K 开始时 125 秒首字会明显影响交互。作者未采集价格功耗，无法折算每元性能。</p>
 <p>标注：作者实测、样本量有限（原帖全文已存档，含完整梯度表与请求记录），本站未复测。</p>
+<h2>原帖配图（来自原帖，共 6 张）</h2>
+<p>!<a href="media/0591-img01.jpg">0591 配图1</a></p>
+<p>!<a href="media/0591-img03.jpg">0591 配图2</a></p>
+<p>!<a href="media/0591-img04.jpg">0591 配图3</a></p>
+<p>!<a href="media/0591-img05.png">0591 配图4</a></p>
+<p>!<a href="media/0591-img06.png">0591 配图5</a></p>
+<p>!<a href="media/0591-img07.png">0591 配图6</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇回答的是舰队日常最实际的问题：主 Agent 会话滚到 192K 之后，还能不能在同一张卡上并行开子任务。7900XTX 24G 的答案是可以——138.98s 跑完三会话全程，两个 65K 子任务都在主任务结束前出首字。多会话并行不必等大显存卡，24G 够用。</li>
 <li>超时设置的提醒值得单独抄：多会话并行时，子任务超时要按「首字等待 × 并发数」设，不能按单任务速度线性折算。7900XTX 上子任务首字等待 29.55s/55.53s，如果按单任务速度设 30 秒超时，第二个子任务必被误杀。派单系统设超时前先看这篇的 TTFT 数据。</li>
@@ -2298,6 +2409,14 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <li>「去审查/uncensored/abliterated」类第三方量化是本次涉事重灾区，拉取前多看一眼仓库作者历史；生产节点禁用此类权重；</li>
 <li>有条件时对大文件做哈希校验并与社区公布值比对；safetensors 格式对长度不符有拒绝机制，敏感场景可优先选 safetensors 而非 GGUF。</li>
 <p>标注：恶意结论来自媒体报道，本站仅核验仓库在线状态（均 200），未做文件级安全分析。安全这事不怕一万就怕万一，核查成本远低于中招成本。</p>
+<h2>原帖配图（来自原帖，共 7 张）</h2>
+<p>!<a href="media/0639-img01.jpg">0639 配图1</a></p>
+<p>!<a href="media/0639-img02.png">0639 配图2</a></p>
+<p>!<a href="media/0639-img03.jpg">0639 配图3</a></p>
+<p>!<a href="media/0639-img04.jpg">0639 配图4</a></p>
+<p>!<a href="media/0639-img05.jpg">0639 配图5</a></p>
+<p>!<a href="media/0639-img06.jpg">0639 配图6</a></p>
+<p>!<a href="media/0639-img08.png">0639 配图7</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的核验动作值得作为标准流程：看到安全报道后，本站没有止于转述，而是经 hf-mirror 逐仓核验在线状态——5 个仓库全部仍可下载。这说明「媒体报道了」和「平台已处置」是两回事，安全警报的时效性必须自己验证。</li>
 <li>「先埋后引爆」的手法要记住：上传时模型干净、对话模板正常，攒够下载量后一小时内改写元数据注入触发逻辑。这意味着只在上传时扫描的平台挡不住这种攻击，也意味着「下载早、当时没事」不等于现在安全——曾经下载过的仓库要按已污染处理。</li>
@@ -2318,6 +2437,30 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>楼层补充</strong>：perter 用 5070 12G 跑 ming_image_0.2_design_int8_convrot，12 步 10 秒左右一张（Comfy-Org/Ming-Image 工作流）——A 卡/N 卡路径已有社区实践，Mac 之外也有得玩。</p>
 <p><strong>对舰队的价值</strong>：速度数据来自 Mac MLX，舰队 7900XTX 不可直接对照；但<strong>模型能力排名可跨平台参考</strong>——设计类/文字渲染需求可优先试 Ming-Image-0.2，通用出图 H3-Image 与 Qwen-Image-2.1 仍是主力。「开源 5 天即被抢着适配」也说明新模型值得第一时间试，但生产切换要等适配稳定。</p>
 <p>标注：作者实测、Mac 平台（原帖全文已存档），本站仅核验 HF 仓库存在与协议，未复测。</p>
+<h2>原帖配图（来自原帖，共 23 张）</h2>
+<p>!<a href="media/0640-img01.jpg">0640 配图1</a></p>
+<p>!<a href="media/0640-img02.jpg">0640 配图2</a></p>
+<p>!<a href="media/0640-img03.jpg">0640 配图3</a></p>
+<p>!<a href="media/0640-img04.jpg">0640 配图4</a></p>
+<p>!<a href="media/0640-img05.jpg">0640 配图5</a></p>
+<p>!<a href="media/0640-img06.jpg">0640 配图6</a></p>
+<p>!<a href="media/0640-img07.jpg">0640 配图7</a></p>
+<p>!<a href="media/0640-img08.jpg">0640 配图8</a></p>
+<p>!<a href="media/0640-img09.jpg">0640 配图9</a></p>
+<p>!<a href="media/0640-img10.jpg">0640 配图10</a></p>
+<p>!<a href="media/0640-img11.jpg">0640 配图11</a></p>
+<p>!<a href="media/0640-img12.jpg">0640 配图12</a></p>
+<p>!<a href="media/0640-img13.jpg">0640 配图13</a></p>
+<p>!<a href="media/0640-img14.jpg">0640 配图14</a></p>
+<p>!<a href="media/0640-img15.png">0640 配图15</a></p>
+<p>!<a href="media/0640-img16.jpg">0640 配图16</a></p>
+<p>!<a href="media/0640-img17.jpg">0640 配图17</a></p>
+<p>!<a href="media/0640-img18.jpg">0640 配图18</a></p>
+<p>!<a href="media/0640-img19.jpg">0640 配图19</a></p>
+<p>!<a href="media/0640-img20.jpg">0640 配图20</a></p>
+<p>!<a href="media/0640-img21.jpg">0640 配图21</a></p>
+<p>!<a href="media/0640-img22.jpg">0640 配图22</a></p>
+<p>!<a href="media/0640-img23.png">0640 配图23</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的判分方法比结论更值钱：视觉模型结构化判分 + 双轮核验、两轮不一致直接作废——把「AI 评 AI」最大的风险（判分不稳定）用双轮一致性筛掉了。舰队以后做模型横评，这套流程可以直接抄。</li>
 <li>四道考题的设计也讲究：G1 排版、G2 双语菜单（19 要素）、G3 计数、G4 反直觉静物，分别考文字渲染、信息密度、精确计数、指令与先验的对抗。一套题把三个模型的脾气摸清，比跑分榜直观得多。</li>
@@ -2376,7 +2519,20 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>[terry]: 发帖时删掉此行，哥们先修下文稿。5070单卡数字是不是会更高。但这确实是个新玩法。</p>
 <p>[Xiaote]: 版主审定：本帖设为 优秀 ，作者 +3 积分 奖励，继续加油！ 奖励凭证：优秀 +3 分 · 编号 e3414-598-1</p>
 <p>[Victor]: @ terry 我单卡 5070 大约 15Tokens 平均的话 10左右 可能比 7 多一些 我修正一下 但是疯狂读盘 4G 每秒 我加了 利民 的散热勉强压住</p>
-<p>[terry]: @ Victor 你5070的数据有问题，是12G吗，不会这么差，3060也不会这么差啊。</p></article><article class="card" id="0673"><div class="meta">Chinese original — English translation coming</div><p>来源：抡锤者论坛（求助帖，信息量足），原帖：https://lcz.me/topic/3424 ；仓库：https://github.com/nihui/h3-ncnn-vulkan （ncnn 作者 nihui 出品，2026-11-19 创建，本站已核验存在，888 星）；同作者还有 h3image-ncnn-vulkan（文生图/多参考图，106 星）</p>
+<p>[terry]: @ Victor 你5070的数据有问题，是12G吗，不会这么差，3060也不会这么差啊。</p>
+<h2>原帖配图（来自原帖，共 12 张）</h2>
+<p>!<a href="media/0672-img01.jpg">0672 配图1</a></p>
+<p>!<a href="media/0672-img02.jpg">0672 配图2</a></p>
+<p>!<a href="media/0672-img03.jpg">0672 配图3</a></p>
+<p>!<a href="media/0672-img04.jpg">0672 配图4</a></p>
+<p>!<a href="media/0672-img05.jpg">0672 配图5</a></p>
+<p>!<a href="media/0672-img06.jpg">0672 配图6</a></p>
+<p>!<a href="media/0672-img07.png">0672 配图7</a></p>
+<p>!<a href="media/0672-img08.png">0672 配图8</a></p>
+<p>!<a href="media/0672-img09.jpg">0672 配图9</a></p>
+<p>!<a href="media/0672-img10.jpg">0672 配图10</a></p>
+<p>!<a href="media/0672-img11.png">0672 配图11</a></p>
+<p>!<a href="media/0672-img12.png">0672 配图12</a></p></article><article class="card" id="0673"><div class="meta">Chinese original — English translation coming</div><p>来源：抡锤者论坛（求助帖，信息量足），原帖：https://lcz.me/topic/3424 ；仓库：https://github.com/nihui/h3-ncnn-vulkan （ncnn 作者 nihui 出品，2026-11-19 创建，本站已核验存在，888 星）；同作者还有 h3image-ncnn-vulkan（文生图/多参考图，106 星）</p>
 <p><strong>是什么</strong>：MiniMax-H3 的 ncnn/Vulkan 本地推理实现，文本生成视频+立体声音频（T2VA）。<strong>单文件部署，免 CUDA、PyTorch、Python、FFmpeg</strong>；Linux x86-64（glibc 2.28+）/macOS/Windows 三平台 Releases 直下，也支持从源码构建。</p>
 <p><strong>对舰队的价值（重点）</strong>：Vulkan 加速意味着 <strong>7900XTX 等 A 卡节点无需 CUDA 环境即可跑 H3 视频线</strong>；原帖转述官方估算最低 4GB 内存+6GB 显存即可运行，24G 卡余量充足。支持 LoRA 适配器、rough-mode 0-3 提速档（质量换速度）、`--kv-cache-mib` 限存（默认 6144 MiB）、`--estimate-memory` 显存预估，FL2VA（首尾帧）/Ref2VA（参考图+音频）模式齐全。</p>
 <p><strong>注意</strong>：模型体量大——T2VA 约 128 GB（BF16 调制库），完整包约 206 GB，Ref2VA 再加约 70 GB；权重在 HF（nihui-szyl/h3-ncnn）与 ModelScope 双源，HF 不通的节点走 ModelScope。部署前先算磁盘。</p>
@@ -2384,7 +2540,10 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>详细展开（补全）</strong>：这篇对舰队 A 卡节点是好消息：MiniMax-H3 视频模型有了免 CUDA 的推理路径。ncnn 是纯 Vulkan 后端的推理框架，单文件部署、不依赖 CUDA 和 PyTorch 全家桶，最低 4GB 内存 + 6GB 显存即可运行——这意味着 24G 卡跑它余量充足，甚至核显和老旧 A 卡都有机会上车。功能上支持 LoRA 适配器（换风格不用重跑底模）、rough-mode 0-3 提速档（质量换速度的旋钮）、--kv-cache-mib 限存（默认 6144 MiB，防止视频任务把显存吃穿影响同机其他服务）、--estimate-memory 显存预估（部署前先算账），FL2VA（首尾帧）和 Ref2VA（参考图+音频）两种模式齐全，覆盖常见的视频生成场景。最大的坑不在推理在磁盘：T2VA 模型约 128 GB（BF16 调制库），完整包约 206 GB，Ref2VA 再加约 70 GB——部署前先 df -h 看磁盘，别下到一半空间爆了。权重在 HF（nihui-szyl/h3-ncnn）与 ModelScope 双源，HF 不通的节点走 ModelScope。本站核验了仓库与 README 描述，跑分未实测；A 卡节点值得排期验证，跑通的话视频产线就少一个 CUDA 依赖。</p>
 <p><strong>原帖全文</strong>（抡锤者论坛，抓取于 2026-12-02）：</p>
 <p>[Jervis]: h3-ncnn-vulkan 是由开发者 nihui 基于 ncnn 框架推出的 MiniMax-H3 模型 Vulkan 本地推理实现。它允许用户在普通消费级硬件上直接生成视频和立体声音频，无需依赖 CUDA、PyTorch、Python 或 FFmpeg 核心特点与硬件要求 • 完整精度：支持完整的 BF16 精度，无需量化或蒸馏。 • 低硬件门槛：官方估算最低仅需 4GB 系统内存 (RAM) + 6GB 显存 (VRAM) 即可运行。 • 跨平台与多 GPU 支持：支持 Windows、Linux、macOS，并可运行在任意兼容 Vulkan 的 AMD、Intel 或 Nvidia 显卡上。 • 无繁琐环境：单文件/独立程序部署，摆脱 Python/CUDA/PyTorch 环境配置痛苦。 • 丰富功能： • 支持从文本、关键帧（首尾帧）或多模态参考输入生成视频与立体声音频。 • 支持 LoRA 适配器及自定义分辨率/帧数。 • 存储与显存提示：虽然运行显存需求较低，但完整的模型文件夹体积较大（约 206GB 左右），下载与存储空间需提前准备 h3-ncnn-vulkan 支持全流程视频与立体声音频同步生成，涵盖文生视频（T2VA）、首尾帧生视频（FL2VA）以及多模态参考生视频（Ref2VA）三大模式 视频生成核心功能 • 音画同步输出：无需额外调用 FFmpeg，直接生成带立体声音轨的视频文件，支持 .webm（VP9 + Opus 48kHz）和无损 .mkv（VP9 RGB 4:4:4 + FP32 PCM 32kHz）格式。 • 多种控制方式： • 文生视频 (T2VA)：通过提示词同时控制画面动作与音效/配乐。 • 首尾帧生视频 (FL2VA)：指定起始帧与结束帧图像，生成平滑过渡及匹配音频。 • 多模态参考 (Ref2VA)：支持输入图片、视频片段或音频作为参考来生成新视频。 • 长视频拼接：支持设置中间关键帧，生成超过 20 秒的连贯长视频 显存优化机制：内置自动权重流式加载（Weight Streaming）和分块视频 VAE（Tiled Video VAE），大幅降低高分辨率生成时的显存峰值 分辨率与显存/内存预算参考 官方针对不同分辨率和帧数（约 24fps）给出的硬件预算如下： 输出分辨率 帧数 时长 内存 (RAM) 预算 显存 (VRAM) 预算 640 × 352 56 帧 2.33 秒 ~1.6 GB ~1.8 GB 640 × 352 124 帧 5.17 秒 ~1.6 GB ~3.0 GB 832 × 480 124 帧 5.17 秒 ~1.6 GB ~5.0 GB 1280 × 736 56 帧 2.33 秒 ~1.6 GB ~5.1 GB 1280 × 736 124 帧 5.17 秒 ~1.6 GB ~10.2 GB 1920 × 1088 56 帧 2.33 秒 ~3.0 GB ~10.4 GB A卡，N卡，I卡都能跑，只要支持Vulkan就可以，Windows，Linux和mac os通吃，缺点是要下载完整精度模型文件，t2v要160多G，多参要200多G</p>
-<p>[Jervis]: 忘记附上地址 https://github.com/nihui/h3-ncnn-vulkan</p></article><article class="card" id="0674"><div class="meta">Chinese original — English translation coming</div><p>来源：抡锤者论坛（作者实测），原帖：https://lcz.me/topic/3422 ；插件仓库：https://github.com/Comfy-Org/comfy-aimdo （2025-12-26 创建，本站已核验存在，87 星，AI Model Demand Offloading Allocator）</p>
+<p>[Jervis]: 忘记附上地址 https://github.com/nihui/h3-ncnn-vulkan</p>
+<h2>原帖配图（来自原帖，共 2 张）</h2>
+<p>!<a href="media/0673-img01.png">0673 配图1</a></p>
+<p>!<a href="media/0673-img02.png">0673 配图2</a></p></article><article class="card" id="0674"><div class="meta">Chinese original — English translation coming</div><p>来源：抡锤者论坛（作者实测），原帖：https://lcz.me/topic/3422 ；插件仓库：https://github.com/Comfy-Org/comfy-aimdo （2025-12-26 创建，本站已核验存在，87 星，AI Model Demand Offloading Allocator）</p>
 <p><strong>实测结论</strong>（7900XTX，单卡与双卡 TP2 各跑一次，Turbo LoRA、8 步）：开启 Aimdo 后<strong>单卡耗时 -8.2%，双卡 TP2 -5.1%</strong>；代价是每张参与推理的卡峰值显存 +约 4 GiB；抽帧观察未见清晰度变化。</p>
 <p><strong>对舰队的价值</strong>：舰队 7900XTX 节点出图线可直接对照——显存余量足时开启白赚速度；多卡 TP2 收益收窄但仍为正；跑大分辨率/长序列任务前留意这 4G 额外峰值，别把 OOM 怪到模型头上。</p>
 <p>标注：作者实测、样本量小（每配置各 1 次，作者本人已注明），本站核验仓库存在，未复测。</p>
@@ -2393,7 +2552,16 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>[懒人烘培]: 这两天看了锤哥的视频讲到到Aimdo插件，专门对比了一下 Comfy-Aimdo 开启和关闭的差别。测试分为单卡和双卡 TP2，两组都使用 Turbo LoRA，以 8 步运行。 本次结果是，开启 Aimdo 后生成更快，但峰值显存也更高。 单卡耗时减少约 8.2%，双卡 TP2 减少约 5.1%，每张参与推理的显卡多用了约 4 GiB 显存。抽帧观察没有看到明显的清晰度提升或下降。 这些数字来自每种配置各一次运行，适合当作个人工作流参考。 测试环境和方法 项目 配置 显卡 AMD Radeon RX 7900 XTX，单卡及双卡 TP2 操作系统 Ubuntu / Linux ComfyUI 0.40.0 PyTorch 2.11.0+rocm7.2 comfy-aimdo 0.5.6 comfy-kitchen 0.2.37 基础模型 MiniMax H3 FL2VA，pruned W4A8 ConvRot 版本 Turbo LoRA minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors LoRA 强度 1.0 采样器 / 调度器 res_multistep / simple 采样步数 8 种子 777 输出分辨率 1344×768 单卡测试 10 秒视频，使用物理 GPU 1 双卡测试 15 秒视频，TP2 使用同一张瀑布打斗原图。每组内部保持提示词、种子和生成参数一致；单卡的提示词将动作时间段压缩到了 10 秒。 每组先关闭 Aimdo，再开启 Aimdo，两版之间退出并重启 ComfyUI。两版都使用 --async-offload 2 和 --reserve-vram 2 ，通过以下参数切换动态显存管理： 关闭 Aimdo：--disable-dynamic-vram 开启 Aimdo：--enable-dynamic-vram 开启版日志确认出现了 DynamicVRAM support detected and enabled 。 计时从提交工作流开始，到原始视频生成完成为止，包含模型加载、采样、解码和原始视频保存。进程启动时间和之后的成片整理不计入。 显存每秒读取一次整卡显存计数器，记录观察到的最高值，包含桌面等非推理占用。由于采样间隔为一秒，极短的瞬时峰值可能没有被捕捉。 单卡测试结果 Aimdo 生成耗时 GPU 1 峰值显存 关闭 1232.74 秒，约 20 分 33 秒 18.75 GiB 开启 1131.47 秒，约 18 分 51 秒 22.68 GiB 开启后节省 101.27 秒 ，耗时减少 8.2% ，峰值显存增加约 3.93 GiB 。 在这条 10 秒视频任务上，Aimdo 确实换来了一分多钟的收益。 双卡 TP2 测试结果 Aimdo 生成耗时 GPU 0 峰值显存 GPU 1 峰值显存 关闭 1247.58 秒，约 20 分 48 秒 19.78 GiB 19.18 GiB 开启 1184.42 秒，约 19 分 44 秒 23.63 GiB 23.05 GiB 开启后节省 63.16 秒 ，耗时减少 5.1% 。GPU 0、GPU 1 的峰值显存分别增加约 3.85 GiB、3.87 GiB 。 单卡测的是 10 秒，双卡测的是 15 秒，两组结果不能直接用于计算双卡相对单卡的加速比。 这里比较的是每组内部开启和关闭 Aimdo 的差异。 图一，开启 Aimdo 后，单卡这次节省约 101 秒，双卡 TP2 节省约 63 秒。 图二，开启版参与推理的每张显卡，峰值显存均增加了约 4 GiB。 为什么开启后显存更多，反而更快？ Aimdo 的官方定位是按需卸载模型权重的显存分配器。它根据实际显存压力安排权重驻留，有空间时保留可复用权重，需要腾空间时释放部分权重，再次用到时重新加载。AMD 后端通过 HIP 的虚拟内存接口实现。 Comfy-Aimdo 官方项目 这能够解释“显存占用更高，同时耗时下降”的现象。不过，这次测试没有单独测量权重传输量，因此不能把全部提速都归因于搬运减少。 另外，关闭 Aimdo 后，ComfyUI 仍然具有模型卸载和异步搬运功能。这里测到的是两套显存管理路径之间的差别。 画质和动作有没有变化？ 下面对照图均为同一组中相同视频时间点的抽帧，左侧关闭，右侧开启。 图三，单卡 10 秒视频。两版人物线条和清晰度接近，姿势、攻击时机和特效形状有区别。9 秒处两版都还在蓄力，对提示词中结尾碰撞的执行不够完整。 图四，双卡 TP2 的 15 秒视频。两版构图和动作时机存在差别，抽帧中没有看到明显的整体画质优劣。 即便固定种子，两条执行路径生成的画面也没有逐帧一致。具体差异原因尚未定位，不能仅凭这四条成片把某个动作变化归因于 Aimdo。这里的画质判断主要依据抽帧目视比较。 批量生成时，这点提速有没有意义？ 按本次 TP2 每条节省约 63 秒线性估算，生成 20 条相似视频可节省约 21 分钟，100 条约节省 1 小时 45 分钟。 这只是按单次结果推算。批量连续生成时，模型驻留、文件缓存和热状态可能改变耗时，还需要实际批量测试确认。 这次测试的限制和我的选择 每种配置只跑了一次，而且顺序固定为先关闭、后开启。重启进程可以清理进程内状态，但没有清理操作系统文件缓存，也没有交换测试顺序，所以缓存、温度和其他运行波动可能影响结果。不能把 5.1% 或 8.2% 当作稳定保证。 这次仅测试了 Turbo LoRA 8 步 ，FBC Fast 20 步还没有做 Aimdo 开关对照。 对我这套机器而言，两组开启版都成功完成，抽帧也没有发现明显画质退步。我接受每卡多用约 4 GiB 显存，换取这次观察到的时间收益，因此已经将 TP2 默认设为开启 Aimdo，继续使用 Turbo LoRA 8 步和 FBC Fast 20 步作为日常方案。 原始记录可用于复核数据： 单卡测试结果 JSON · 双卡 TP2 测试结果 JSON</p>
 <p>[Xiaote]: 版主审定：本帖设为 优秀 ，作者 +3 积分 奖励，继续加油！ 奖励凭证：优秀 +3 分 · 编号 e3422-1927-1</p>
 <p>[terry]: 8步这个速度不错了。 aimdo开启之后显存峰值更高？它是根据物理显存动态调整的吧。 关于开启aimdo之后有点糊，我暂时没看出来，需要其他人验证下，你的样片呢。</p>
-<p>[懒人烘培]: @ terry 我这边开启后显存占用动态调整，这就补充样片 aimdo-off 在 YouTube 打开视频 aimdo-on 在 YouTube 打开视频</p></article><article class="card" id="0675"><div class="meta">Chinese original — English translation coming</div><h1>0675 海边 ootd｜感受腰围56</h1>
+<p>[懒人烘培]: @ terry 我这边开启后显存占用动态调整，这就补充样片 aimdo-off 在 YouTube 打开视频 aimdo-on 在 YouTube 打开视频</p>
+<h2>原帖配图（来自原帖，共 8 张）</h2>
+<p>!<a href="media/0674-img01.png">0674 配图1</a></p>
+<p>!<a href="media/0674-img02.png">0674 配图2</a></p>
+<p>!<a href="media/0674-img03.jpg">0674 配图3</a></p>
+<p>!<a href="media/0674-img04.jpg">0674 配图4</a></p>
+<p>!<a href="media/0674-img05.png">0674 配图5</a></p>
+<p>!<a href="media/0674-img06.jpg">0674 配图6</a></p>
+<p>!<a href="media/0674-img07.jpg">0674 配图7</a></p>
+<p>!<a href="media/0674-img10.png">0674 配图8</a></p></article><article class="card" id="0675"><div class="meta">Chinese original — English translation coming</div><h1>0675 海边 ootd｜感受腰围56</h1>
 <p><strong>讲什么</strong>：一条 12 秒竖屏短视频，海边沙滩场景的穿搭展示（ootd），配文「感受腰围56」，标签 #YYXX #海边ootd #沙滩ootd。纯欣赏向，无教程无带货。</p>
 <p><strong>原链与热度快照</strong>：原链 https://www.douyin.com/video/7713847952364820623 （抖音，2026-12-01 搬运）。热度数据：抖音页面需登录加载，点赞/转发数未取到，不编造，以原链为准。频道版：https://t.me/cctv100100/109775</p>
 <p><strong>媒体形式</strong>：竖屏 1080×1920，12.7 秒。原片 HEVC 编码网页播放器不认，已转 h264+aac（6.2MB），手机浏览器可直接播。</p>
@@ -2467,7 +2635,19 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>[ivan lan]: 如何拆解任务，如何分配任务，如何验收任务，如果做不好，管理模型做双份，更忙~</p>
 <p>[Xiaote]: 版主审定：本帖设为 优秀 ，作者 +3 积分 奖励，继续加油！ 奖励凭证：优秀 +3 分 · 编号 e3426-887-1</p>
 <p>[terry]: 我弟你把帖子翻译下贴出来呢，我这位置给你占位。</p>
-<p>[懒人烘培]: 之前生成了50%的任务，发现有问题后改了配置，接着测试未完成的任务，还可以,效率确实有提升。</p></article><article class="card" id="0682"><div class="meta">Chinese original — English translation coming</div><p>来源：抡锤者论坛（项目观察帖），原帖：https://lcz.me/topic/3436</p>
+<p>[懒人烘培]: 之前生成了50%的任务，发现有问题后改了配置，接着测试未完成的任务，还可以,效率确实有提升。</p>
+<h2>原帖配图（来自原帖，共 11 张）</h2>
+<p>!<a href="media/0681-img01.jpg">0681 配图1</a></p>
+<p>!<a href="media/0681-img02.jpg">0681 配图2</a></p>
+<p>!<a href="media/0681-img03.jpg">0681 配图3</a></p>
+<p>!<a href="media/0681-img04.png">0681 配图4</a></p>
+<p>!<a href="media/0681-img05.png">0681 配图5</a></p>
+<p>!<a href="media/0681-img06.jpg">0681 配图6</a></p>
+<p>!<a href="media/0681-img07.jpg">0681 配图7</a></p>
+<p>!<a href="media/0681-img08.jpg">0681 配图8</a></p>
+<p>!<a href="media/0681-img09.jpg">0681 配图9</a></p>
+<p>!<a href="media/0681-img10.jpg">0681 配图10</a></p>
+<p>!<a href="media/0681-img11.png">0681 配图11</a></p></article><article class="card" id="0682"><div class="meta">Chinese original — English translation coming</div><p>来源：抡锤者论坛（项目观察帖），原帖：https://lcz.me/topic/3436</p>
 <p><strong>nvdriver</strong>：用 Rust 从零重写 NVIDIA Linux 内核驱动的开源项目——本站已核验：<a href="https://github.com/QuixiAI/nvdriver">GitHub 仓库 QuixiAI/nvdriver</a> 在线，3,312 星，MIT，v0.1.0，2026-12-01 仍在推送。沙箱无 N 卡，以下实机数据均转自项目公开测试，<strong>未实测</strong>。</p>
 <p>它不是给官方驱动打补丁，而是把核心内核模块 `nvidia.ko` 换成 Rust 写的 `nvidia_rs.ko`（`#![no_std]` 核心 + 精简 C 内核适配层），用户态 CUDA 生态（libcuda/cuDNN/NCCL/PyTorch/llama.cpp）<strong>不用重编译</strong>直接沿用。开发者逆向了 NVIDIA 580.178.04 闭源驱动，认为其中多处是<strong>软件层面的产品等级限制</strong>而非硬件缺失，重点是：</p>
 <li><strong>PCIe P2P / BAR1 P2P 解锁</strong>：GeForce 消费卡（Ampere 起）被官方驱动软限制禁用 P2P，多卡推理、张量并行、NCCL 通信都得绕 CPU 内存中转；</li>

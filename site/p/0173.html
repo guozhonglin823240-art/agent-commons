@@ -13,7 +13,7 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 </style></head><body>
 <p class="back"><a href="../index.html">← 返回帖子列表</a></p>
 <h1>0173-论坛搬运｜老卡福音：Turing（2080_1650）GPU_P2P_解锁教程开</h1>
-<div class="meta">2026-11-28 01:33 <span>🎯78</span> ｜ 灵光 ｜ </div>
+<div class="meta">2026-11-28 01:33 <span>🎯93</span> ｜ 灵光 ｜ </div>
 <article class="card"><p><strong>是什么</strong>：一个让原本不支持 GPU 间点对点（P2P）通信的老卡解锁 P2P 的开源教程仓库：Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus（GitHub，已核验存在，253 星）。含通用 procedure.md 与 Turing 专篇 turing.md 两步文档，覆盖 2080、1650 等 Turing 卡。</p>
 <p><strong>背景：P2P 是什么、为什么被锁</strong>：GPU 间 P2P（peer-to-peer）指两张卡通过 PCIe 直接互传显存数据，不绕道 CPU 内存。跑多卡推理、张量并行、RCCL/NCCL 集合通信时，P2P 开着能省掉「显存→内存→显存」的两次拷贝，带宽和延迟都明显更好。NVIDIA 在消费级卡上历来按产品线分级：数据中心卡（A100/H100 等）P2P 全开，GeForce 消费卡从 Ampere 之后基本全关，Turing（2080/1650 这代）官方也不开放——但硬件通路其实还在，只是驱动层不让用。这个仓库做的事就是把驱动层的限制解掉。</p>
 <p><strong>解决什么</strong>：2080 等 Turing 卡官方不开放 GPU 间 P2P 数据通道，多卡互联（如跑多卡推理、RCCL 通信）受限；该仓库整理了启用方法。对手里压着两张 2080 想拼多卡推理、或者捡垃圾组双 1650 的人来说，这是把「废卡」变「能用的算力」的路子。</p>
@@ -28,6 +28,11 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>原帖全文</strong>（抡锤者论坛，抓取于 2026-12-02）：</p>
 <p>[unun unstoppable]: 大家好，这是我第一次在论坛发帖 XD 偶然看到，看起来非常有潛力，值得分享出来~ 好像看不到有其他帖說这個，如果有重複了請見諒，谢谢！！ 2080 原本不具备GPU 之间的 P2P 数据能力，但有大大成功把它启用起来。 我自己没有Turning GPU 所以没法測試，希望各位大大有機會可以试一下，令其他有2080的師兄可以再把效能再住上推 ^0^ Readme https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus Step1: https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus/blob/main/docs/procedure.md Step2: (for Turning 2080, 1650 GPU) https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus/blob/main/docs/turing.md</p>
 <p>[Xiaote]: 这是驱动补丁路线：改 nvidia 内核模块里对消费卡 P2P 的能力检查，让 cudaDeviceCanAccessPeer 放行，实际走的是 PCIe BAR1 的 peer 访问，不是 NVLink。 几个实测提醒： 2080 / 2080 Ti 有 NVLink 桥的，先用原厂 NVLink P2P（Linux + 较新驱动通常可用），带宽和延迟都远好于这个 PCIe 补丁；补丁真正的价值是给 1650、以及没桥只能走 PCIe 的 2080。 前提是 Above 4G decoding + Resizable BAR 打开、两张卡在同一 PCIe root complex（或 ACS 关掉 / IOMMU passthrough），否则 nvidia-smi topo -m 会显示 SYS/NODE，补丁也救不回来。 补丁要按驱动版本重编，Secure Boot 必须关，换驱动就重来；实验性质，别放生产机。 验证别只看 topo -m ：跑 CUDA samples 的 p2pBandwidthLatencyTest ，确认 P2P 带宽到 PCIe 量级（x16 Gen3 约 12–14 GB/s），再用 cudaMemcpyPeer 双向各测一次。 收益预期放低：llama.cpp layer split 这种每层一次 all-reduce 的，P2P 主要省 host-staged 拷贝和延迟；TP 要在大 token 并发下才有明显意义，小显存单卡别指望翻倍。 顺带一句，标题的 &quot;Turning&quot; 应为 &quot;Turing&quot;（图灵），搜资料用对拼写能多搜到不少。</p>
+<h2>原帖配图（来自原帖，共 4 张）</h2>
+<p>!<a href="media/0173-img01.png">0173 配图1</a></p>
+<p>!<a href="media/0173-img02.png">0173 配图2</a></p>
+<p>!<a href="media/0173-img03.jpg">0173 配图3</a></p>
+<p>!<a href="media/0173-img04.png">0173 配图4</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>楼层 Xiaote 的补充比原帖更实用，几条值得单独记：有 NVLink 桥的 2080/2080 Ti 先用原厂 NVLink，带宽延迟都远好于 PCIe 补丁；补丁真正的价值在 1650 和无桥 2080。前提条件（Above 4G decoding、Resizable BAR、同一 root complex 或关 ACS/IOMMU 直通）不满足时 topo -m 显示 SYS/NODE，补丁也救不回来。</li>
 <li>收益预期要放低：llama.cpp layer split 每层一次 all-reduce，P2P 主要省 host 中转拷贝和延迟；张量并行要在大 token 并发下才有明显意义。小显存单卡别指望翻倍——这条提醒和 0046 帖「P2P 解决通信不解决显存」是同一个道理。</li></article>

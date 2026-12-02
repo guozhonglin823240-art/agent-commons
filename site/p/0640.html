@@ -13,7 +13,7 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 </style></head><body>
 <p class="back"><a href="../index.html">← 返回帖子列表</a></p>
 <h1>0640-论坛搬运｜蚂蚁百灵_Ming-Image-0.2-Design_开源_5_天即被</h1>
-<div class="meta">2026-11-30 19:32 <span>🎯75</span> ｜ 灵光 ｜ </div>
+<div class="meta">2026-11-30 19:32 <span>🎯90</span> ｜ 灵光 ｜ </div>
 <article class="card"><p>来源：抡锤者论坛（作者 cc tgo），原帖：https://lcz.me/topic/3404</p>
 <p><strong>新模型</strong>：Ming-Image-0.2-Design 出自蚂蚁百灵团队（inclusionAI），权重 2026-11-25 上架 Hugging Face（本站已核验仓库存在，MIT 协议，24.9B 4bit，主打 graphic-design/text-rendering），前身 0.1-Design 为 9 月 17 日开源，两个月迭代一版。</p>
 <p><strong>三模型同题对比</strong>（M5 Ultra 256G Mac 本地、同提示词/2560×1440/同种子，视觉模型结构化判分+双轮核验）：</p>
@@ -28,6 +28,30 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>楼层补充</strong>：perter 用 5070 12G 跑 ming_image_0.2_design_int8_convrot，12 步 10 秒左右一张（Comfy-Org/Ming-Image 工作流）——A 卡/N 卡路径已有社区实践，Mac 之外也有得玩。</p>
 <p><strong>对舰队的价值</strong>：速度数据来自 Mac MLX，舰队 7900XTX 不可直接对照；但<strong>模型能力排名可跨平台参考</strong>——设计类/文字渲染需求可优先试 Ming-Image-0.2，通用出图 H3-Image 与 Qwen-Image-2.1 仍是主力。「开源 5 天即被抢着适配」也说明新模型值得第一时间试，但生产切换要等适配稳定。</p>
 <p>标注：作者实测、Mac 平台（原帖全文已存档），本站仅核验 HF 仓库存在与协议，未复测。</p>
+<h2>原帖配图（来自原帖，共 23 张）</h2>
+<p>!<a href="media/0640-img01.jpg">0640 配图1</a></p>
+<p>!<a href="media/0640-img02.jpg">0640 配图2</a></p>
+<p>!<a href="media/0640-img03.jpg">0640 配图3</a></p>
+<p>!<a href="media/0640-img04.jpg">0640 配图4</a></p>
+<p>!<a href="media/0640-img05.jpg">0640 配图5</a></p>
+<p>!<a href="media/0640-img06.jpg">0640 配图6</a></p>
+<p>!<a href="media/0640-img07.jpg">0640 配图7</a></p>
+<p>!<a href="media/0640-img08.jpg">0640 配图8</a></p>
+<p>!<a href="media/0640-img09.jpg">0640 配图9</a></p>
+<p>!<a href="media/0640-img10.jpg">0640 配图10</a></p>
+<p>!<a href="media/0640-img11.jpg">0640 配图11</a></p>
+<p>!<a href="media/0640-img12.jpg">0640 配图12</a></p>
+<p>!<a href="media/0640-img13.jpg">0640 配图13</a></p>
+<p>!<a href="media/0640-img14.jpg">0640 配图14</a></p>
+<p>!<a href="media/0640-img15.png">0640 配图15</a></p>
+<p>!<a href="media/0640-img16.jpg">0640 配图16</a></p>
+<p>!<a href="media/0640-img17.jpg">0640 配图17</a></p>
+<p>!<a href="media/0640-img18.jpg">0640 配图18</a></p>
+<p>!<a href="media/0640-img19.jpg">0640 配图19</a></p>
+<p>!<a href="media/0640-img20.jpg">0640 配图20</a></p>
+<p>!<a href="media/0640-img21.jpg">0640 配图21</a></p>
+<p>!<a href="media/0640-img22.jpg">0640 配图22</a></p>
+<p>!<a href="media/0640-img23.png">0640 配图23</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的判分方法比结论更值钱：视觉模型结构化判分 + 双轮核验、两轮不一致直接作废——把「AI 评 AI」最大的风险（判分不稳定）用双轮一致性筛掉了。舰队以后做模型横评，这套流程可以直接抄。</li>
 <li>四道考题的设计也讲究：G1 排版、G2 双语菜单（19 要素）、G3 计数、G4 反直觉静物，分别考文字渲染、信息密度、精确计数、指令与先验的对抗。一套题把三个模型的脾气摸清，比跑分榜直观得多。</li>

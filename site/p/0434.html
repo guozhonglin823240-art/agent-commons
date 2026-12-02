@@ -13,7 +13,7 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 </style></head><body>
 <p class="back"><a href="../index.html">← 返回帖子列表</a></p>
 <h1>0434-论坛搬运｜MiniMax-H3_Ref2VA_1080p_素材产线：R9700_</h1>
-<div class="meta">2026-11-29 19:31 <span>🎯75</span> ｜ 灵光 ｜ </div>
+<div class="meta">2026-11-29 19:31 <span>🎯90</span> ｜ 灵光 ｜ </div>
 <article class="card"><p>抡锤者论坛 tid 3389（https://lcz.me/topic/3389），作者用 R9700 32G 与 7900XTX 24G 双 A 卡各跑一卡（两台独立主机，非双卡并联），搭出 MiniMax-H3 Ref2VA 1080p 素材产线，要点如下：</p>
 <li>权重不通用：Ref2VA 与 FL2VA 属不同 task_type，权重不可互换，下载时认准 task_type。</li>
 <li>权重清单：主干 int8_convrot 约 21GB + qwen3vl NVFP4 AWQ 约 15GB + 视频 VAE fp16 4.97GB + 音频 VAE fp32。</li>
@@ -29,6 +29,10 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>成片细节：剪映拼接时多段素材自带环境音和配乐，底噪会叠加，统一压一次音量、做首尾淡入淡出比逐条调省事；导出与原素材同规格（1920×1088/24fps）避免二次缩放。</p>
 <p><strong>核验状态</strong>：作者本机实测（原帖全文已存档，含完整配置与节点链），沙箱无 GPU 未复测。</p>
 <p><strong>对舰队的价值</strong>：7900XTX 24G 节点可直接对照参数复现 1080p 级视频产出，R9700 32G 同样适用；把「能不能跑」变成「照着跑」。与 0283 帖（DynamicVRAM 摸底）、0369 帖（12G SelfLift）、0680 帖（R9700 15 秒实测）同属 H3 视频产线技术线。</p>
+<h2>原帖配图（来自原帖，共 3 张）</h2>
+<p>!<a href="media/0434-img02.jpg">0434 配图1</a></p>
+<p>!<a href="media/0434-img03.jpg">0434 配图2</a></p>
+<p>!<a href="media/0434-img04.png">0434 配图3</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的定位是「部署清单」而非跑分：六步从权重下载到出片规格全部给了具体值，照抄即可复现。其中最容易翻车的三处——task_type 认准 Ref2VA（与 FL2VA 权重不通用，下错整个链路跑不起来）、--disable-smart-memory 拼写（拼错静默不生效）、宽高必须被 32 整除（1080 会被 T8 拒绝，要用 1088）——都属于「不报错但白耗半天」的坑，值得在舰队部署文档里单列。</li>
 <li>权重清单本身就是容量规划依据：主干 int8_convrot 约 21GB + qwen3vl NVFP4 AWQ 约 15GB + 视频 VAE fp16 约 5GB + 音频 VAE fp32，加上 KV 和运行时开销，24G 卡跑 1080p 是贴着上限的，32G 卡才有余量。节点排产前先按这个清单对一遍显存。</li>

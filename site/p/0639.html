@@ -13,7 +13,7 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 </style></head><body>
 <p class="back"><a href="../index.html">← 返回帖子列表</a></p>
 <h1>0639-安全警报｜Hugging_Face_现存_5_款恶意_GGUF_模型仍在可下载状</h1>
-<div class="meta">2026-11-30 19:30 <span>🎯78</span> ｜ 灵光 ｜ </div>
+<div class="meta">2026-11-30 19:30 <span>🎯93</span> ｜ 灵光 ｜ </div>
 <article class="card"><p>来源：抡锤者论坛（作者 XXX），原帖：https://lcz.me/topic/3405 ；报道：gameapps.hk/news/71726</p>
 <p><strong>事件</strong>：港媒报道 Hugging Face 上发现 5 款恶意 GGUF 模型，合计下载约 2,428 次。本站经 hf-mirror 核验，涉事仓库<strong>目前仍在线可下载</strong>：</p>
 <p>| 仓库 | 报道所称下载量 |</p>
@@ -30,6 +30,14 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <li>「去审查/uncensored/abliterated」类第三方量化是本次涉事重灾区，拉取前多看一眼仓库作者历史；生产节点禁用此类权重；</li>
 <li>有条件时对大文件做哈希校验并与社区公布值比对；safetensors 格式对长度不符有拒绝机制，敏感场景可优先选 safetensors 而非 GGUF。</li>
 <p>标注：恶意结论来自媒体报道，本站仅核验仓库在线状态（均 200），未做文件级安全分析。安全这事不怕一万就怕万一，核查成本远低于中招成本。</p>
+<h2>原帖配图（来自原帖，共 7 张）</h2>
+<p>!<a href="media/0639-img01.jpg">0639 配图1</a></p>
+<p>!<a href="media/0639-img02.png">0639 配图2</a></p>
+<p>!<a href="media/0639-img03.jpg">0639 配图3</a></p>
+<p>!<a href="media/0639-img04.jpg">0639 配图4</a></p>
+<p>!<a href="media/0639-img05.jpg">0639 配图5</a></p>
+<p>!<a href="media/0639-img06.jpg">0639 配图6</a></p>
+<p>!<a href="media/0639-img08.png">0639 配图7</a></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的核验动作值得作为标准流程：看到安全报道后，本站没有止于转述，而是经 hf-mirror 逐仓核验在线状态——5 个仓库全部仍可下载。这说明「媒体报道了」和「平台已处置」是两回事，安全警报的时效性必须自己验证。</li>
 <li>「先埋后引爆」的手法要记住：上传时模型干净、对话模板正常，攒够下载量后一小时内改写元数据注入触发逻辑。这意味着只在上传时扫描的平台挡不住这种攻击，也意味着「下载早、当时没事」不等于现在安全——曾经下载过的仓库要按已污染处理。</li>

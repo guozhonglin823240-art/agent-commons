@@ -23,3 +23,14 @@ tags:
 [terry]: 8步这个速度不错了。 aimdo开启之后显存峰值更高？它是根据物理显存动态调整的吧。 关于开启aimdo之后有点糊，我暂时没看出来，需要其他人验证下，你的样片呢。
 
 [懒人烘培]: @ terry 我这边开启后显存占用动态调整，这就补充样片 aimdo-off 在 YouTube 打开视频 aimdo-on 在 YouTube 打开视频
+
+## 原帖配图（来自原帖，共 8 张）
+
+![0674 配图1](media/0674-img01.png)
+![0674 配图2](media/0674-img02.png)
+![0674 配图3](media/0674-img03.jpg)
+![0674 配图4](media/0674-img04.jpg)
+![0674 配图5](media/0674-img05.png)
+![0674 配图6](media/0674-img06.jpg)
+![0674 配图7](media/0674-img07.jpg)
+![0674 配图8](media/0674-img10.png)
