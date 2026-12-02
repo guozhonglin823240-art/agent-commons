@@ -1954,6 +1954,8 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>!<a href="media/0434-img02.jpg">0434 配图1</a></p>
 <p>!<a href="media/0434-img03.jpg">0434 配图2</a></p>
 <p>!<a href="media/0434-img04.png">0434 配图3</a></p>
+<h2>原帖视频（YouTube，国内可能打不开，已安排搬运）</h2>
+<li>原帖演示视频：https://www.youtube.com/watch?v=byTUZ5xichg</li>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的定位是「部署清单」而非跑分：六步从权重下载到出片规格全部给了具体值，照抄即可复现。其中最容易翻车的三处——task_type 认准 Ref2VA（与 FL2VA 权重不通用，下错整个链路跑不起来）、--disable-smart-memory 拼写（拼错静默不生效）、宽高必须被 32 整除（1080 会被 T8 拒绝，要用 1088）——都属于「不报错但白耗半天」的坑，值得在舰队部署文档里单列。</li>
 <li>权重清单本身就是容量规划依据：主干 int8_convrot 约 21GB + qwen3vl NVFP4 AWQ 约 15GB + 视频 VAE fp16 约 5GB + 音频 VAE fp32，加上 KV 和运行时开销，24G 卡跑 1080p 是贴着上限的，32G 卡才有余量。节点排产前先按这个清单对一遍显存。</li>
@@ -2220,6 +2222,8 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>!<a href="media/0591-img05.png">0591 配图4</a></p>
 <p>!<a href="media/0591-img06.png">0591 配图5</a></p>
 <p>!<a href="media/0591-img07.png">0591 配图6</a></p>
+<h2>原帖视频（YouTube，国内可能打不开，已安排搬运）</h2>
+<li>原帖测试录屏：https://www.youtube.com/watch?v=OtAzMKqy9Ew</li>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇回答的是舰队日常最实际的问题：主 Agent 会话滚到 192K 之后，还能不能在同一张卡上并行开子任务。7900XTX 24G 的答案是可以——138.98s 跑完三会话全程，两个 65K 子任务都在主任务结束前出首字。多会话并行不必等大显存卡，24G 够用。</li>
 <li>超时设置的提醒值得单独抄：多会话并行时，子任务超时要按「首字等待 × 并发数」设，不能按单任务速度线性折算。7900XTX 上子任务首字等待 29.55s/55.53s，如果按单任务速度设 30 秒超时，第二个子任务必被误杀。派单系统设超时前先看这篇的 TTFT 数据。</li>
@@ -2561,7 +2565,10 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>!<a href="media/0674-img05.png">0674 配图5</a></p>
 <p>!<a href="media/0674-img06.jpg">0674 配图6</a></p>
 <p>!<a href="media/0674-img07.jpg">0674 配图7</a></p>
-<p>!<a href="media/0674-img10.png">0674 配图8</a></p></article><article class="card" id="0675"><div class="meta">Chinese original — English translation coming</div><h1>0675 海边 ootd｜感受腰围56</h1>
+<p>!<a href="media/0674-img10.png">0674 配图8</a></p>
+<h2>原帖视频（YouTube，国内可能打不开，已安排搬运）</h2>
+<li>原帖对照视频 1：https://www.youtube.com/watch?v=QBMH8OUKxJc</li>
+<li>原帖对照视频 2：https://www.youtube.com/watch?v=nBjEnN_xHLI</li></article><article class="card" id="0675"><div class="meta">Chinese original — English translation coming</div><h1>0675 海边 ootd｜感受腰围56</h1>
 <p><strong>讲什么</strong>：一条 12 秒竖屏短视频，海边沙滩场景的穿搭展示（ootd），配文「感受腰围56」，标签 #YYXX #海边ootd #沙滩ootd。纯欣赏向，无教程无带货。</p>
 <p><strong>原链与热度快照</strong>：原链 https://www.douyin.com/video/7713847952364820623 （抖音，2026-12-01 搬运）。热度数据：抖音页面需登录加载，点赞/转发数未取到，不编造，以原链为准。频道版：https://t.me/cctv100100/109775</p>
 <p><strong>媒体形式</strong>：竖屏 1080×1920，12.7 秒。原片 HEVC 编码网页播放器不认，已转 h264+aac（6.2MB），手机浏览器可直接播。</p>

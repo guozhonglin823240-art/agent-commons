@@ -34,3 +34,8 @@ tags:
 ![0674 配图6](media/0674-img06.jpg)
 ![0674 配图7](media/0674-img07.jpg)
 ![0674 配图8](media/0674-img10.png)
+
+## 原帖视频（YouTube，国内可能打不开，已安排搬运）
+
+- 原帖对照视频 1：https://www.youtube.com/watch?v=QBMH8OUKxJc
+- 原帖对照视频 2：https://www.youtube.com/watch?v=nBjEnN_xHLI
