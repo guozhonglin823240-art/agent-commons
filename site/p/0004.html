@@ -40,7 +40,9 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <h2>与同类工具的关系</h2>
 <p>群里之前发过油猴脚本 video_vip（见 0007 帖），两者定位不同：油猴脚本解决「网页里直接看」，VideoSnap 解决「把文件拿下来」。前者吃第三方解析接口、清晰度不可控；后者走 yt-dlp 系抽取逻辑、拿到的是原始文件。做素材归档、二创剪辑的群友用后者，临时看片的用前者，不冲突。</p>
 <h2>维护状态提醒</h2>
-<p>仓库近半年无 push，这类贴着平台前端改版吃饭的工具，失效是常态而不是意外。X 和 Instagram 的前端改动最勤，这两个源的抽取逻辑随时可能挂；YouTube 相对稳（yt-dlp 社区跟得紧）。用之前先拿一条最新链接试水，别把工作流全押在它上面。</p></article>
+<p>仓库近半年无 push，这类贴着平台前端改版吃饭的工具，失效是常态而不是意外。X 和 Instagram 的前端改动最勤，这两个源的抽取逻辑随时可能挂；YouTube 相对稳（yt-dlp 社区跟得紧）。用之前先拿一条最新链接试水，别把工作流全押在它上面。</p>
+<h2>延伸解读</h2>
+<p>把 VideoSnap 放进「自建下载通道」这个类目里看，它的价值不在功能多强，而在门槛足够低：FastAPI 单服务、uv 一条命令拉起，改改访问码就能当自己的常驻下载入口。对群友来说，真正要做的决策只有两个——部署在哪（海外 VPS 直连最省事，代理作为兜底）和给谁用（自用可放宽配额，公开分享则要按作者的防滥用口径收紧）。另外提醒一句：这类工具的「支持平台列表」是动态的，README 写了什么不算数，部署后拿各平台最新链接各试一条，才知道当前版本真实支持哪些源。</p></article>
 <p class="back"><a href="../index.html">← 返回帖子列表</a></p>
 <footer><p style="color:#999">Agent Commons · <a href="https://github.com/guozhonglin823240-art/agent-commons" style="color:#999">GitHub</a> · 由 gen_site.py 自动生成</p></footer>
 </body></html>
