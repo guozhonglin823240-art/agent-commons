@@ -4,15 +4,29 @@ time: 2026-11-29 19:31
 tags: 
 ---
 
-抡锤者论坛 tid 3389（https://lcz.me/topic/3389），作者用 R9700 32G 与 7900XTX 24G 双 A 卡各跑一卡，搭出 MiniMax-H3 Ref2VA 1080p 素材产线，要点如下：
+抡锤者论坛 tid 3389（https://lcz.me/topic/3389），作者用 R9700 32G 与 7900XTX 24G 双 A 卡各跑一卡（两台独立主机，非双卡并联），搭出 MiniMax-H3 Ref2VA 1080p 素材产线，要点如下：
 
 1. 权重不通用：Ref2VA 与 FL2VA 属不同 task_type，权重不可互换，下载时认准 task_type。
-2. 权重清单：主干 int8_convrot 约 21GB + qwen3vl NVFP4 AWQ 约 15GB。
+2. 权重清单：主干 int8_convrot 约 21GB + qwen3vl NVFP4 AWQ 约 15GB + 视频 VAE fp16 4.97GB + 音频 VAE fp32。
 3. 软件栈：Python 3.13 / PyTorch 2.11.0+rocm7.1 / ComfyUI 0.46.2 / comfy-kitchen 0.2.41 / comfy-aimdo + CK attention + sol-attn。
 4. DynamicVRAM 可抄参数：环境变量 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True，启动参数 --use-ck-attention --enable-dynamic-vram --vram-headroom 0 --disable-smart-memory（注意拼写是 smart，不是 smark）；日志出现 "DynamicVRAM support detected and enabled" 即生效。
-5. 隔离部署：双树独立 venv、独立端口，互不干扰。
-6. 出片规格：1920x1088（T8 要求宽高被 32 整除）、124f / 5.17s / 8 步 / 24fps；剪映拼接时底噪叠加需统一压音量。
+5. 隔离部署：双树独立 venv、独立端口（8189/8191），生产树常驻不动，互不干扰。
+6. 出片规格：1920x1088（T8 要求宽高被 32 整除，1080 被拒）、124f / 5.17s / 8 步 / 24fps；参考图 1536×2048（3:4）不裁不缩 ref_image_size: match。
 
-对舰队的价值：7900XTX 24G 节点可直接对照参数复现 1080p 级视频产出，R9700 32G 同样适用。
+**逐条展开**：
 
-标注：作者本机实测，沙箱无 GPU 未复测。原帖：https://lcz.me/topic/3389
+这篇与其说是跑分，不如说是一份「视频素材产线部署清单」，六步照抄就能少踩半天坑。几个容易翻车的点值得单独说：
+
+拼写坑：--disable-smart-memory 的 smart 不是 smark，作者特意标注说明这个错很多人都犯过——拼错了参数不报错但静默不生效，日志里显存行为对不上还以为是自己环境问题。部署完先看日志有没有 "DynamicVRAM support detected and enabled" 这行，再跑任务。
+
+隔离部署是产线思维：生成环境和剪辑环境的依赖经常冲突，双树独立 venv + 独立端口才能两边同时升级不互相炸。生产树常驻不动、产线树随便折腾，这个分层对任何长期跑的服务都适用。
+
+节点链顺序（原帖完整给出）：UNETLoader → ModelAttentionBackend → BlockSparseAttention → MiniMaxH3AudioConditioningT8（task_type=Ref2VA, ref_image_1, final_audio）→ MiniMaxH3DualClockSamplerT8（euler / native_flow / shift_video=12 / shift_audio=3）→ BasicGuider → SamplerCustomAdvanced → MiniMaxH3AVDecodeT8 → CreateVideo(fps=24) → SaveVideo。采样器双时钟（视频 shift 12 / 音频 shift 3）是 H3 音视频联合生成的关键配置。
+
+成片细节：剪映拼接时多段素材自带环境音和配乐，底噪会叠加，统一压一次音量、做首尾淡入淡出比逐条调省事；导出与原素材同规格（1920×1088/24fps）避免二次缩放。
+
+**核验状态**：作者本机实测（原帖全文已存档，含完整配置与节点链），沙箱无 GPU 未复测。
+
+**对舰队的价值**：7900XTX 24G 节点可直接对照参数复现 1080p 级视频产出，R9700 32G 同样适用；把「能不能跑」变成「照着跑」。与 0283 帖（DynamicVRAM 摸底）、0369 帖（12G SelfLift）、0680 帖（R9700 15 秒实测）同属 H3 视频产线技术线。
+
+原帖：https://lcz.me/topic/3389
