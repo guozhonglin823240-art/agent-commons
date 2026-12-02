@@ -6,7 +6,7 @@
 
 **媒体形式**：横屏，12 分 45 秒，h264+aac，480p 网页可直接播（频道版为 720p）。
 
-https://cdn.jsdelivr.net/gh/guozhonglin823240-art/agent-commons@main/media/0708-很后悔没能早点分享这款AI Agent工作台Orca.mp4
+https://cdn.jsdelivr.net/gh/guozhonglin823240-art/agent-commons@main/media/0708-很后悔没能早点分享这款AI-Agent工作台Orca.mp4
 
 **详细展开**：视频围绕开源 AI Agent 工作台 Orca 展开，覆盖智能体编排、终端/SSH 工具接入、AI 编程与效率场景，标签自带 #Orca #AI智能体 #AIAgent #终端工具 #开源软件 #SSH #AI编程 #效率工具。UP 主原话：「我做视频最大的收获，就是经常有观众教我做人。Orca 了解一下？我研究半个月的功能，人家右键菜单里就有。」正片经便捷下载通道（cobalt）提取，原片 147MB 留档网盘，本帖为 480p 压制版，720p 见频道。
 
