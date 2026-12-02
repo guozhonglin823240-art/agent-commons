@@ -8,6 +8,18 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SITE.mkdir(exist_ok=True)
 
+# 媒体文件随站点一起部署（Pages 工作流只上传 site/ 目录）
+MEDIA_SRC = ROOT / "media"
+if MEDIA_SRC.exists():
+    MEDIA_DST = SITE / "media"
+    MEDIA_DST.mkdir(exist_ok=True)
+    import shutil
+    for f in MEDIA_SRC.iterdir():
+        if f.is_file():
+            dst = MEDIA_DST / f.name
+            if not dst.exists() or dst.stat().st_size != f.stat().st_size:
+                shutil.copy2(f, dst)
+
 FEATURED = []
 f = ROOT / "docs/精华帖.md"
 if f.exists():
