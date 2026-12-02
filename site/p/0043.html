@@ -23,15 +23,15 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>[叮当]: 我的x99主板，只能把显卡插在1和3槽位，pcie被拆分成peie3x8了，1，2槽位位置不够影响散热所以没插，跑推理会有点性能损失，但是不知道x8影响大不大</p>
 <p>[Miraco]: PDF翻译能保持排版吗？用什么软件或者模型?谢谢。</p>
 <h2>原帖配图（来自原帖，共 9 张）</h2>
-<p>!<a href="media/0043-img01.jpg">0043 配图1</a></p>
-<p>!<a href="media/0043-img02.jpg">0043 配图2</a></p>
-<p>!<a href="media/0043-img03.png">0043 配图3</a></p>
-<p>!<a href="media/0043-img04.jpg">0043 配图4</a></p>
-<p>!<a href="media/0043-img05.jpg">0043 配图5</a></p>
-<p>!<a href="media/0043-img06.jpg">0043 配图6</a></p>
-<p>!<a href="media/0043-img07.png">0043 配图7</a></p>
-<p>!<a href="media/0043-img08.png">0043 配图8</a></p>
-<p>!<a href="media/0043-img09.png">0043 配图9</a></p>
+<p><img src="media/0043-img01.jpg" alt="0043 配图1" loading="lazy"></p>
+<p><img src="media/0043-img02.jpg" alt="0043 配图2" loading="lazy"></p>
+<p><img src="media/0043-img03.png" alt="0043 配图3" loading="lazy"></p>
+<p><img src="media/0043-img04.jpg" alt="0043 配图4" loading="lazy"></p>
+<p><img src="media/0043-img05.jpg" alt="0043 配图5" loading="lazy"></p>
+<p><img src="media/0043-img06.jpg" alt="0043 配图6" loading="lazy"></p>
+<p><img src="media/0043-img07.png" alt="0043 配图7" loading="lazy"></p>
+<p><img src="media/0043-img08.png" alt="0043 配图8" loading="lazy"></p>
+<p><img src="media/0043-img09.png" alt="0043 配图9" loading="lazy"></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的对照结构很干净：同一台 EPYC 平台、同一块 5070Ti、同一个模型，只换推理引擎——Basalt 20+ t/s、原版 Strata 65+ t/s、strata-nvfp4 调优版 155.8 t/s。三档数字把「引擎选型决定 N 卡跑 QFN 的生死」这件事钉死了：不是卡不行，是引擎没吃透 NVFP4。</li>
 <li>RoutePrior 1.5 的「有损路由换 decode 翻倍」是个值得记住的取舍：路由优先级调高后专家选择不再严格最优，但批量翻译这类任务对单 token 质量波动不敏感，翻倍的吞吐直接把 91 份 PDF 压进 41 分钟。有损换速度的旋钮，适合吞吐型任务，不适合精确推理。</li>

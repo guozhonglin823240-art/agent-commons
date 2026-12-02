@@ -23,22 +23,22 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p>[叮当]: 搞得我都想把我手头的华硕tuf 3090 24g出掉 换2张3080 20g 不知道效果怎么样</p>
 <p>[Aiden]: @ 叮当 说 : 搞得我都想把我手头的华硕tuf 3090 24g出掉 换2张3080 20g 不知道效果怎么样 再买一张3090</p>
 <h2>原帖配图（来自原帖，共 16 张）</h2>
-<p>!<a href="media/0046-img01.jpg">0046 配图1</a></p>
-<p>!<a href="media/0046-img02.jpg">0046 配图2</a></p>
-<p>!<a href="media/0046-img03.png">0046 配图3</a></p>
-<p>!<a href="media/0046-img04.jpg">0046 配图4</a></p>
-<p>!<a href="media/0046-img05.png">0046 配图5</a></p>
-<p>!<a href="media/0046-img06.png">0046 配图6</a></p>
-<p>!<a href="media/0046-img07.png">0046 配图7</a></p>
-<p>!<a href="media/0046-img08.png">0046 配图8</a></p>
-<p>!<a href="media/0046-img09.jpg">0046 配图9</a></p>
-<p>!<a href="media/0046-img10.jpg">0046 配图10</a></p>
-<p>!<a href="media/0046-img11.jpg">0046 配图11</a></p>
-<p>!<a href="media/0046-img12.jpg">0046 配图12</a></p>
-<p>!<a href="media/0046-img13.png">0046 配图13</a></p>
-<p>!<a href="media/0046-img14.jpg">0046 配图14</a></p>
-<p>!<a href="media/0046-img15.jpg">0046 配图15</a></p>
-<p>!<a href="media/0046-img16.png">0046 配图16</a></p>
+<p><img src="media/0046-img01.jpg" alt="0046 配图1" loading="lazy"></p>
+<p><img src="media/0046-img02.jpg" alt="0046 配图2" loading="lazy"></p>
+<p><img src="media/0046-img03.png" alt="0046 配图3" loading="lazy"></p>
+<p><img src="media/0046-img04.jpg" alt="0046 配图4" loading="lazy"></p>
+<p><img src="media/0046-img05.png" alt="0046 配图5" loading="lazy"></p>
+<p><img src="media/0046-img06.png" alt="0046 配图6" loading="lazy"></p>
+<p><img src="media/0046-img07.png" alt="0046 配图7" loading="lazy"></p>
+<p><img src="media/0046-img08.png" alt="0046 配图8" loading="lazy"></p>
+<p><img src="media/0046-img09.jpg" alt="0046 配图9" loading="lazy"></p>
+<p><img src="media/0046-img10.jpg" alt="0046 配图10" loading="lazy"></p>
+<p><img src="media/0046-img11.jpg" alt="0046 配图11" loading="lazy"></p>
+<p><img src="media/0046-img12.jpg" alt="0046 配图12" loading="lazy"></p>
+<p><img src="media/0046-img13.png" alt="0046 配图13" loading="lazy"></p>
+<p><img src="media/0046-img14.jpg" alt="0046 配图14" loading="lazy"></p>
+<p><img src="media/0046-img15.jpg" alt="0046 配图15" loading="lazy"></p>
+<p><img src="media/0046-img16.png" alt="0046 配图16" loading="lazy"></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇是消费卡 P2P 技术线的关键一环：3080 这类 Ampere 消费卡官方关闭 P2P，作者用「动态 BAR1 内核补丁 + 自研 VMM 选择性 BAR1 映射 + 1-Hop Push-Write + VRAM Flag 屏障」四件套把它打开，实测 PCIe 4.0 全双工 50.86 GB/s（单向 26）。这个数字的意义在于：卡间直连带宽已接近单卡显存带宽的一半，多卡张量并行的通信瓶颈大幅缓解。</li>
 <li>技术脉络要理清：补丁站在多个开源项目的肩膀上——NVIDIA 官方 open-gpu-kernel-modules、tinygrad 的消费卡 BAR1 P2P 开创性工作、aikitoria 的新驱动与跨代移植、Duanyll 的 Method 3 动态 BAR1 逐分配窗口、dingiv &amp; noon-at-cgn 的 3080 20GB 对齐规律与生命周期加固。作者做的是把这些成果移植到 595.99.02 并工程化，开源社区接力是这条路线能走通的根本原因。</li>

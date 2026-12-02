@@ -31,15 +31,15 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>核验状态</strong>：作者单机实测（原帖全文已存档，含完整工作流与模型清单），本沙箱无 GPU 未复测。</p>
 <p><strong>适用</strong>：舰队视频生成节点（尤其 12G 级显存）可直接参考；与 0283 帖（DynamicVRAM 双 A 卡）、0680 帖（R9700 15 秒视频实测）同属 H3 视频生成技术线，三篇对照读。</p>
 <h2>原帖配图（来自原帖，共 9 张）</h2>
-<p>!<a href="media/0369-img01.jpg">0369 配图1</a></p>
-<p>!<a href="media/0369-img02.jpg">0369 配图2</a></p>
-<p>!<a href="media/0369-img03.jpg">0369 配图3</a></p>
-<p>!<a href="media/0369-img04.jpg">0369 配图4</a></p>
-<p>!<a href="media/0369-img05.jpg">0369 配图5</a></p>
-<p>!<a href="media/0369-img06.jpg">0369 配图6</a></p>
-<p>!<a href="media/0369-img07.png">0369 配图7</a></p>
-<p>!<a href="media/0369-img08.jpg">0369 配图8</a></p>
-<p>!<a href="media/0369-img09.png">0369 配图9</a></p>
+<p><img src="media/0369-img01.jpg" alt="0369 配图1" loading="lazy"></p>
+<p><img src="media/0369-img02.jpg" alt="0369 配图2" loading="lazy"></p>
+<p><img src="media/0369-img03.jpg" alt="0369 配图3" loading="lazy"></p>
+<p><img src="media/0369-img04.jpg" alt="0369 配图4" loading="lazy"></p>
+<p><img src="media/0369-img05.jpg" alt="0369 配图5" loading="lazy"></p>
+<p><img src="media/0369-img06.jpg" alt="0369 配图6" loading="lazy"></p>
+<p><img src="media/0369-img07.png" alt="0369 配图7" loading="lazy"></p>
+<p><img src="media/0369-img08.jpg" alt="0369 配图8" loading="lazy"></p>
+<p><img src="media/0369-img09.png" alt="0369 配图9" loading="lazy"></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇把 12G 显存跑 1080p 视频的完整链路拆成了五个独立旋钮：采样策略（SelfLift 二采）、注意力核（三件套）、显存管理（INT8 ConvRot + 动态显存）、功耗（锁 80%）、步数（按内容动态）。每个旋钮独立生效、可单独验证，出问题时也容易定位是哪一环——这种「拆成正交变量」的思路和 0327 帖的四轮 A/B 一脉相承。</li>
 <li>SelfLift 二采省一半时间的原理值得展开：前期去噪步决定构图和大结构，这些步骤在低分辨率上跑，计算量按像素数平方级下降；升到全分辨率后只需少量收尾步补细节。对批量产线来说，这等于把单条视频的产能翻倍，且效果几乎无损——是五个旋钮里收益最大、代价最小的一个。</li>

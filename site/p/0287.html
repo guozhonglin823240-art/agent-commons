@@ -31,13 +31,13 @@ blockquote.twitter-tweet,blockquote.telegram-message{background:#f0f4f8;border-l
 <p><strong>适用</strong>：低显存节点定量化的直接答案：12G 卡优先 IQ3_XXS，IQ2_XS 只作兜底；量化降一档省下的资源买不回工作质量的落差。与 0286 帖（L40 七模型横评）、0251 帖（3080Ti Q6 256K）同属量化选型技术线，三篇对照读。</p>
 <p><strong>来源</strong>：https://lcz.me/topic/2192</p>
 <h2>原帖配图（来自原帖，共 7 张）</h2>
-<p>!<a href="media/0287-img01.png">0287 配图1</a></p>
-<p>!<a href="media/0287-img02.jpg">0287 配图2</a></p>
-<p>!<a href="media/0287-img03.png">0287 配图3</a></p>
-<p>!<a href="media/0287-img04.jpg">0287 配图4</a></p>
-<p>!<a href="media/0287-img05.jpg">0287 配图5</a></p>
-<p>!<a href="media/0287-img06.png">0287 配图6</a></p>
-<p>!<a href="media/0287-img07.png">0287 配图7</a></p>
+<p><img src="media/0287-img01.png" alt="0287 配图1" loading="lazy"></p>
+<p><img src="media/0287-img02.jpg" alt="0287 配图2" loading="lazy"></p>
+<p><img src="media/0287-img03.png" alt="0287 配图3" loading="lazy"></p>
+<p><img src="media/0287-img04.jpg" alt="0287 配图4" loading="lazy"></p>
+<p><img src="media/0287-img05.jpg" alt="0287 配图5" loading="lazy"></p>
+<p><img src="media/0287-img06.png" alt="0287 配图6" loading="lazy"></p>
+<p><img src="media/0287-img07.png" alt="0287 配图7" loading="lazy"></p>
 <p><strong>延伸解读</strong>：</p>
 <li>这篇的控制变量做得干净：同机同卡同上下文（256K、KV INT8、MTP 4 tokens），只变量化档位，所以质量差距可以放心归因到比特数上。2.3 比特到 3.0 比特，体积只多 11.7%，换来的是 MTP 草稿接受率从 75-85% 抬到 80-100%——接受率是输出分布距离的间接度量，这个指标比肉眼评测硬得多。</li>
 <li>资源账要算全：IQ3_XXS 多锁 5.4GB 内存、系统占用 67%→80%、可用内存 20G→12G。对 64G 内存机器这是可承受的，但对 32G 机器可能挤掉会话缓存的空间——量化档位的选择要和内存容量联动决策，不能只看显存。</li>
